@@ -3,203 +3,91 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>STEAL A EGG</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Website</title>
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
-    user-select: none;
 }
 
 body {
-    margin: 0;
-    overflow: hidden;
-    background: #87ceeb;
-    font-family: Arial, sans-serif;
-}
-
-canvas {
-    display: block;
-}
-
-#topUI {
-    position: absolute;
-    top: 12px;
-    left: 50%;
-    transform: translateX(-50%);
+    min-height: 100vh;
+    background: #777777;
+    font-family: Arial, Helvetica, sans-serif;
     display: flex;
-    gap: 10px;
-    z-index: 5;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
 }
 
-.stat {
-    background: #222;
-    color: white;
-    padding: 10px 18px;
-    border: 2px solid white;
-    border-radius: 10px;
-    font-weight: bold;
+/* Background rectangles */
+.background {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 8px;
+    padding: 8px;
+    z-index: 0;
 }
 
-#areaLabel {
-    position: absolute;
-    top: 75px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #222;
-    color: white;
-    padding: 9px 20px;
-    border-radius: 10px;
-    font-weight: bold;
+.background div {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.04);
 }
 
-#message {
-    position: absolute;
-    top: 125px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(0,0,0,.8);
-    color: white;
-    padding: 12px 20px;
-    border-radius: 10px;
-    display: none;
-    text-align: center;
-    z-index: 10;
-    font-weight: bold;
+.background div:nth-child(3n) {
+    background: rgba(0,0,0,0.07);
 }
 
-#buttons {
-    position: absolute;
-    bottom: 15px;
-    left: 15px;
+.background div:nth-child(4n) {
+    background: rgba(255,255,255,0.12);
+}
+
+/* Main buttons */
+.menu {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    z-index: 10;
+    gap: 18px;
+    width: 280px;
+    max-width: 85%;
 }
 
-button {
-    background: #222;
+.menu button {
+    width: 100%;
+    height: 65px;
+    background: #36c759;
     color: white;
-    border: 2px solid white;
-    border-radius: 9px;
-    padding: 11px 16px;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
     font-weight: bold;
     cursor: pointer;
-    font-size: 14px;
+    transition: 0.2s;
 }
 
-button:active {
-    background: #555;
+.menu button:hover {
+    background: #28a745;
+    transform: scale(1.06);
 }
 
-#rightButtons {
-    position: absolute;
-    bottom: 20px;
-    right: 15px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    z-index: 10;
+.menu button:active {
+    transform: scale(0.96);
 }
 
-#moveControls {
-    position: absolute;
-    bottom: 18px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: none;
-    grid-template-columns: 48px 48px 48px;
-    grid-template-rows: 48px 48px;
-    gap: 5px;
-    z-index: 10;
-}
-
-.moveBtn {
-    padding: 0;
-    font-size: 20px;
-    background: rgba(20,20,20,.75);
-}
-
-#panel {
-    display: none;
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%,-50%);
-    width: min(90%, 420px);
-    max-height: 75vh;
-    overflow-y: auto;
-    background: #222;
-    border: 3px solid white;
-    border-radius: 12px;
-    padding: 20px;
-    color: white;
-    z-index: 30;
-}
-
-#panel h2 {
-    text-align: center;
-    margin-top: 0;
-}
-
-#closePanel {
-    position: absolute;
-    top: 8px;
-    right: 8px;
-    background: #1688ff;
-    padding: 7px 12px;
-}
-
-.inventoryItem {
-    background: #393939;
-    padding: 12px;
-    margin: 8px 0;
-    border-radius: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 5px;
-}
-
-.inventoryItem button {
-    padding: 8px;
-}
-
-#interactHint {
-    position: absolute;
-    bottom: 100px;
-    left: 50%;
-    transform: translateX(-50%);
-    color: white;
-    background: rgba(0,0,0,.7);
-    padding: 9px 15px;
-    border-radius: 8px;
-    display: none;
-    z-index: 5;
-}
-
-#saveText {
-    position: absolute;
-    bottom: 8px;
-    right: 12px;
-    color: white;
-    font-size: 11px;
-    z-index: 5;
-}
-
-@media (pointer: coarse) {
-    #moveControls {
-        display: grid;
+@media (max-height: 550px) {
+    .menu {
+        gap: 8px;
     }
 
-    #buttons {
-        bottom: 125px;
-    }
-
-    #rightButtons {
-        bottom: 125px;
+    .menu button {
+        height: 48px;
     }
 }
 </style>
@@ -207,945 +95,33 @@ button:active {
 
 <body>
 
-<div id="topUI">
-    <div class="stat">💰 <span id="money">100</span></div>
-    <div class="stat">🥚 <span id="eggCount">0</span></div>
+<div class="background">
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
 </div>
 
-<div id="areaLabel">GRASS AREA</div>
-<div id="message"></div>
-<div id="interactHint">CLICK AN EGG TO PICK IT UP</div>
-
-<div id="buttons">
-    <button onclick="openInventory()">INVENTORY</button>
-    <button onclick="openSell()">SELL</button>
-    <button onclick="openShop()">SHOP</button>
-    <button onclick="buyTreadmill()">TREADMILL - 150</button>
-    <button onclick="openArea2()">SAND AREA</button>
+<div class="menu">
+    <button onclick="goToSite(1)">BUTTON 1</button>
+    <button onclick="goToSite(2)">BUTTON 2</button>
+    <button onclick="goToSite(3)">BUTTON 3</button>
+    <button onclick="goToSite(4)">BUTTON 4</button>
+    <button onclick="goToSite(5)">BUTTON 5</button>
 </div>
-
-<div id="rightButtons">
-    <button onclick="openFarm()">MY FARM</button>
-    <button onclick="openSell()">SELL PET</button>
-</div>
-
-<div id="moveControls">
-    <div></div>
-    <button class="moveBtn" data-move="forward">▲</button>
-    <div></div>
-    <button class="moveBtn" data-move="left">◀</button>
-    <button class="moveBtn" data-move="back">▼</button>
-    <button class="moveBtn" data-move="right">▶</button>
-</div>
-
-<div id="interactHint"></div>
-<div id="saveText">GAME SAVED AUTOMATICALLY</div>
-
-<div id="panel">
-    <button id="closePanel" onclick="closePanel()">X</button>
-    <h2 id="panelTitle">INVENTORY</h2>
-    <div id="panelContent"></div>
-</div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
-/* =========================
-   GAME DATA
-========================= */
-
-const ANIMALS = {
-    "CHICKEN": {
-        rarity: "COMMON",
-        income: 2,
-        color: 0xffffff
-    },
-    "DUCKY": {
-        rarity: "UNCOMMON",
-        income: 10,
-        color: 0xffdd33
-    },
-    "CRYSTAL DUCKY": {
-        rarity: "EPIC",
-        income: 25,
-        color: 0x44ddff
-    },
-    "CRAB": {
-        rarity: "LEGENDARY",
-        income: 75,
-        color: 0xff5555
-    }
-};
-
-const EGG_TYPES = [
-    {name:"CHICKEN", color:0xe8d2a0, weight:55},
-    {name:"DUCKY", color:0xffdf45, weight:28},
-    {name:"CRYSTAL DUCKY", color:0x55ddff, weight:13},
-    {name:"CRAB", color:0xff5555, weight:4}
-];
-
-let money = 100;
-let inventory = [];
-let animals = [];
-let speed = 5;
-let treadmillOwned = false;
-
-let carriedEgg = null;
-let currentEggObject = null;
-
-let gameData = {
-    money: 100,
-    inventory: [],
-    animals: [],
-    speed: 5,
-    treadmillOwned: false
-};
-
-function saveGame() {
-    localStorage.setItem("stealAEggSave", JSON.stringify({
-        money,
-        inventory,
-        animals,
-        speed,
-        treadmillOwned
-    }));
-    document.getElementById("saveText").textContent = "GAME SAVED AUTOMATICALLY";
+function goToSite(number) {
+    // Website links will be added later.
 }
-
-function loadGame() {
-    try {
-        const data = JSON.parse(localStorage.getItem("stealAEggSave"));
-        if (!data) return;
-
-        money = Number(data.money) || 0;
-        inventory = Array.isArray(data.inventory) ? data.inventory : [];
-        animals = Array.isArray(data.animals) ? data.animals : [];
-        speed = Number(data.speed) || 5;
-        treadmillOwned = !!data.treadmillOwned;
-    } catch(e) {
-        console.log("Save data could not be loaded.");
-    }
-}
-
-loadGame();
-
-/* =========================
-   THREE.JS SETUP
-========================= */
-
-const scene = new THREE.Scene();
-scene.background = new THREE.Color(0x87ceeb);
-scene.fog = new THREE.Fog(0x87ceeb, 35, 100);
-
-const camera = new THREE.PerspectiveCamera(
-    65,
-    window.innerWidth / window.innerHeight,
-    0.1,
-    200
-);
-
-const renderer = new THREE.WebGLRenderer({antialias:true});
-renderer.setSize(window.innerWidth, window.innerHeight);
-renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-document.body.appendChild(renderer.domElement);
-
-scene.add(new THREE.HemisphereLight(0xffffff, 0x777777, 2));
-
-const sun = new THREE.DirectionalLight(0xffffff, 2);
-sun.position.set(15, 25, 10);
-sun.castShadow = true;
-scene.add(sun);
-
-/* =========================
-   MATERIALS
-========================= */
-
-function material(color) {
-    return new THREE.MeshStandardMaterial({
-        color: color,
-        roughness: 0.85
-    });
-}
-
-const grassMat = material(0x53b94c);
-const dirtMat = material(0x927044);
-const whiteMat = material(0xffffff);
-
-/* =========================
-   WORLD
-========================= */
-
-function createBox(x,y,z,w,h,d,color) {
-    const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(w,h,d),
-        material(color)
-    );
-    mesh.position.set(x,y,z);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    scene.add(mesh);
-    return mesh;
-}
-
-createBox(0,-0.5,0,65,1,65,0x53b94c);
-
-// Farm ground
-createBox(16,-0.15,0,19,0.25,20,0x8b6b43);
-
-// Farm fence
-for(let i=0;i<8;i++) {
-    createBox(7+i*2.5,0.4,-10,0.2,1,0.2,0xffffff);
-    createBox(7+i*2.5,0.4,10,0.2,1,0.2,0xffffff);
-}
-
-for(let i=0;i<9;i++) {
-    createBox(7,0.4,-10+i*2.5,0.2,1,0.2,0xffffff);
-    createBox(25,0.4,-10+i*2.5,0.2,1,0.2,0xffffff);
-}
-
-// Safe zone
-const safeZone = new THREE.Mesh(
-    new THREE.BoxGeometry(19,0.05,20),
-    new THREE.MeshBasicMaterial({
-        color:0x00ff66,
-        transparent:true,
-        opacity:0.15
-    })
-);
-safeZone.position.set(16,0.02,0);
-scene.add(safeZone);
-
-// Spawn platforms
-const spawnPositions = [
-    [-12,-9],
-    [-7,-12],
-    [-2,-12],
-    [3,-12],
-    [-12,-3],
-    [-7,-4]
-];
-
-spawnPositions.forEach(p => {
-    const pad = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.5,1.5,0.2,24),
-        material(0x9d854c)
-    );
-    pad.position.set(p[0],0.05,p[1]);
-    scene.add(pad);
-});
-
-// Area 2 island
-createBox(48,-0.5,0,28,1,30,0xd7b26c);
-
-createBox(32,1,0,0.3,2,30,0x555555);
-
-const areaText = document.createElement("div");
-areaText.style.cssText =
-"position:absolute;top:45%;left:73%;color:white;font-size:25px;font-weight:bold;z-index:2;text-align:center;";
-areaText.innerHTML = "SAND AREA<br>COMING SOON";
-document.body.appendChild(areaText);
-
-/* =========================
-   PLAYER
-========================= */
-
-const player = new THREE.Group();
-
-const body = new THREE.Mesh(
-    new THREE.BoxGeometry(0.8,1.2,0.5),
-    material(0x777777)
-);
-body.position.y = 1;
-body.castShadow = true;
-player.add(body);
-
-const head = new THREE.Mesh(
-    new THREE.BoxGeometry(0.65,0.65,0.65),
-    material(0xf0c8a0)
-);
-head.position.y = 1.95;
-player.add(head);
-
-scene.add(player);
-player.position.set(0,0,4);
-
-camera.position.set(0,12,16);
-camera.lookAt(player.position);
-
-/* =========================
-   LLAMA
-========================= */
-
-const llama = new THREE.Group();
-
-const llamaBody = new THREE.Mesh(
-    new THREE.BoxGeometry(1.5,1.4,0.8),
-    material(0xd5b18b)
-);
-llamaBody.position.y = 1.1;
-llama.add(llamaBody);
-
-const llamaHead = new THREE.Mesh(
-    new THREE.BoxGeometry(0.7,1,0.65),
-    material(0xe5c59e)
-);
-llamaHead.position.set(0,2,0.25);
-llama.add(llamaHead);
-
-const llamaNeck = new THREE.Mesh(
-    new THREE.BoxGeometry(0.45,1.2,0.45),
-    material(0xd5b18b)
-);
-llamaNeck.position.set(0,1.7,0.2);
-llama.add(llamaNeck);
-
-for(let i=0;i<4;i++) {
-    const leg = new THREE.Mesh(
-        new THREE.BoxGeometry(0.25,0.8,0.25),
-        material(0x98734f)
-    );
-    leg.position.set(
-        i%2===0 ? -0.45 : 0.45,
-        0.35,
-        i<2 ? -0.25 : 0.25
-    );
-    llama.add(leg);
-}
-
-llama.position.set(0,0,-3);
-scene.add(llama);
-
-/* =========================
-   EGG SYSTEM
-========================= */
-
-let worldEggs = [];
-let spawnTimer = 0;
-
-function randomEgg() {
-    let total = EGG_TYPES.reduce((s,e)=>s+e.weight,0);
-    let roll = Math.random()*total;
-
-    for(const egg of EGG_TYPES) {
-        roll -= egg.weight;
-        if(roll <= 0) return egg;
-    }
-
-    return EGG_TYPES[0];
-}
-
-function createEggObject(type,x,z) {
-    const group = new THREE.Group();
-
-    const egg = new THREE.Mesh(
-        new THREE.SphereGeometry(0.55,20,20),
-        material(type.color)
-    );
-
-    egg.scale.set(0.8,1.2,0.8);
-    egg.position.y = 0.75;
-    egg.castShadow = true;
-    group.add(egg);
-
-    const ring = new THREE.Mesh(
-        new THREE.TorusGeometry(0.7,0.04,8,24),
-        material(0xffffff)
-    );
-    ring.rotation.x = Math.PI/2;
-    ring.position.y = 0.08;
-    group.add(ring);
-
-    group.position.set(x,0,z);
-    group.userData.eggType = type.name;
-
-    scene.add(group);
-    return group;
-}
-
-function spawnEgg() {
-    const available = spawnPositions.filter(p =>
-        !worldEggs.some(e =>
-            e.position.x === p[0] && e.position.z === p[1]
-        )
-    );
-
-    if(available.length === 0) return;
-
-    const position = available[
-        Math.floor(Math.random()*available.length)
-    ];
-
-    const type = randomEgg();
-    const egg = createEggObject(type,position[0],position[1]);
-
-    worldEggs.push(egg);
-}
-
-spawnEgg();
-
-function removeWorldEgg(egg) {
-    scene.remove(egg);
-    worldEggs = worldEggs.filter(e=>e!==egg);
-}
-
-function returnCarriedEgg() {
-    if(!carriedEgg) return;
-
-    const old = carriedEgg;
-    const pos = old.position.clone();
-
-    scene.remove(old);
-
-    const egg = createEggObject(
-        {name:old.userData.eggType,color:0xffffff},
-        pos.x,
-        pos.z
-    );
-
-    worldEggs.push(egg);
-
-    carriedEgg = null;
-    currentEggObject = null;
-
-    showMessage("THE LLAMA CAUGHT YOU! EGG RETURNED!");
-}
-
-function pickupEgg(egg) {
-    if(carriedEgg) return;
-
-    carriedEgg = egg;
-    currentEggObject = egg;
-
-    removeWorldEgg(egg);
-
-    egg.position.set(0,0,0);
-    scene.add(egg);
-
-    showMessage("TAKE THE EGG TO YOUR SAFE ZONE!");
-}
-
-/* =========================
-   FARM SLOTS
-========================= */
-
-const farmSlots = [
-    [10,-6],
-    [15,-6],
-    [20,-6],
-    [10,0],
-    [15,0],
-    [20,0],
-    [10,6],
-    [15,6],
-    [20,6]
-];
-
-let farmObjects = [];
-
-function createAnimalObject(name,x,z) {
-    const color = ANIMALS[name].color;
-    const group = new THREE.Group();
-
-    const body = new THREE.Mesh(
-        new THREE.SphereGeometry(0.65,16,16),
-        material(color)
-    );
-    body.scale.set(1.1,0.8,1);
-    body.position.y = 0.75;
-    group.add(body);
-
-    const head = new THREE.Mesh(
-        new THREE.SphereGeometry(0.4,16,16),
-        material(color)
-    );
-    head.position.set(0,1.2,0.4);
-    group.add(head);
-
-    if(name === "CRAB") {
-        for(let i=0;i<4;i++) {
-            const leg = new THREE.Mesh(
-                new THREE.BoxGeometry(0.6,0.13,0.13),
-                material(0xaa3333)
-            );
-            leg.position.set(i%2===0 ? -0.7:0.7,0.5,i<2?-0.3:0.3);
-            group.add(leg);
-        }
-    }
-
-    if(name.includes("DUCKY")) {
-        const beak = new THREE.Mesh(
-            new THREE.BoxGeometry(0.3,0.15,0.3),
-            material(0xff9900)
-        );
-        beak.position.set(0,1.15,0.8);
-        group.add(beak);
-    }
-
-    group.position.set(x,0,z);
-    scene.add(group);
-
-    return group;
-}
-
-function refreshFarm() {
-    farmObjects.forEach(obj=>scene.remove(obj));
-    farmObjects = [];
-
-    animals.forEach((animal,i)=>{
-        const pos = farmSlots[i];
-        if(!pos) return;
-
-        const obj = createAnimalObject(
-            animal.name,
-            pos[0],
-            pos[1]
-        );
-
-        farmObjects.push(obj);
-    });
-}
-
-refreshFarm();
-
-/* =========================
-   INVENTORY AND HATCHING
-========================= */
-
-function updateUI() {
-    document.getElementById("money").textContent =
-        Math.floor(money);
-
-    document.getElementById("eggCount").textContent =
-        inventory.length;
-}
-
-function deliverEgg() {
-    if(!carriedEgg) return;
-
-    const name = carriedEgg.userData.eggType;
-
-    scene.remove(carriedEgg);
-    carriedEgg = null;
-    currentEggObject = null;
-
-    inventory.push(name);
-
-    showMessage("EGG COLLECTED: " + name);
-    updateUI();
-    saveGame();
-}
-
-function placeEgg(index) {
-    if(animals.length + farmObjects.length >= farmSlots.length &&
-       !farmObjects.some((_,i)=>!animals[i])) {
-        showMessage("YOUR FARM IS FULL!");
-        return;
-    }
-
-    const eggName = inventory[index];
-    if(!eggName) return;
-
-    inventory.splice(index,1);
-
-    const slot = animals.length;
-    const pos = farmSlots[slot];
-
-    const egg = createEggObject(
-        {
-            name:eggName,
-            color:EGG_TYPES.find(e=>e.name===eggName)?.color || 0xffffff
-        },
-        pos[0],
-        pos[1]
-    );
-
-    showMessage("EGG IS HATCHING...");
-    updateUI();
-    saveGame();
-
-    setTimeout(()=>{
-        scene.remove(egg);
-
-        animals.push({
-            name:eggName,
-            ready:true
-        });
-
-        refreshFarm();
-
-        showMessage(eggName + " HATCHED!");
-        updateUI();
-        saveGame();
-    },5000);
-}
-
-/* =========================
-   GUI
-========================= */
-
-function showPanel(title,html) {
-    document.getElementById("panelTitle").textContent = title;
-    document.getElementById("panelContent").innerHTML = html;
-    document.getElementById("panel").style.display = "block";
-}
-
-function closePanel() {
-    document.getElementById("panel").style.display = "none";
-}
-
-function openInventory() {
-    let html = "";
-
-    if(inventory.length===0) {
-        html = "<p>NO EGGS IN YOUR INVENTORY</p>";
-    }
-
-    inventory.forEach((name,i)=>{
-        html += `
-        <div class="inventoryItem">
-            <span>🥚 ${name}</span>
-            <button onclick="placeEgg(${i});openInventory()">PLACE</button>
-        </div>`;
-    });
-
-    showPanel("INVENTORY",html);
-}
-
-function openFarm() {
-    let html = "<p>YOUR FARM ANIMALS</p>";
-
-    if(animals.length===0) {
-        html += "<p>YOUR FARM IS EMPTY.</p>";
-    }
-
-    animals.forEach((animal,i)=>{
-        html += `
-        <div class="inventoryItem">
-            <span>${animal.name}<br>
-            <small>${ANIMALS[animal.name].rarity}</small></span>
-            <span>+${ANIMALS[animal.name].income}/5s</span>
-        </div>`;
-    });
-
-    html += `<p>FARM CAPACITY: ${animals.length}/${farmSlots.length}</p>`;
-
-    showPanel("MY FARM",html);
-}
-
-function openSell() {
-    let html = "<p>SELECT A PET TO SELL FOR 5 COINS.</p>";
-
-    if(animals.length===0) {
-        html += "<p>NO PETS TO SELL.</p>";
-    }
-
-    animals.forEach((animal,i)=>{
-        html += `
-        <div class="inventoryItem">
-            <span>${animal.name}</span>
-            <button onclick="sellAnimal(${i})">SELL - 5</button>
-        </div>`;
-    });
-
-    showPanel("SELL PETS",html);
-}
-
-function sellAnimal(index) {
-    if(!animals[index]) return;
-
-    animals.splice(index,1);
-    money += 5;
-
-    refreshFarm();
-    updateUI();
-    saveGame();
-    openSell();
-
-    showMessage("PET SOLD FOR 5 COINS!");
-}
-
-function openShop() {
-    showPanel("SHOP","<h3 style='text-align:center'>COMING SOON</h3>");
-}
-
-function openArea2() {
-    showPanel("SAND AREA",
-    "<h2 style='text-align:center'>COMING SOON</h2>");
-}
-
-function buyTreadmill() {
-    if(treadmillOwned) {
-        showMessage("YOU ALREADY OWN A TREADMILL!");
-        return;
-    }
-
-    if(money<150) {
-        showMessage("NOT ENOUGH COINS!");
-        return;
-    }
-
-    money-=150;
-    treadmillOwned=true;
-    speed+=2;
-
-    showMessage("TREADMILL PURCHASED! SPEED UPGRADED!");
-    saveGame();
-    updateUI();
-}
-
-/* =========================
-   MESSAGE
-========================= */
-
-let messageTimeout;
-
-function showMessage(text) {
-    const el = document.getElementById("message");
-    el.textContent = text;
-    el.style.display = "block";
-
-    clearTimeout(messageTimeout);
-
-    messageTimeout = setTimeout(()=>{
-        el.style.display="none";
-    },2500);
-}
-
-/* =========================
-   CONTROLS
-========================= */
-
-const keys = {};
-const touchMoves = {};
-
-window.addEventListener("keydown",e=>{
-    keys[e.key.toLowerCase()] = true;
-});
-
-window.addEventListener("keyup",e=>{
-    keys[e.key.toLowerCase()] = false;
-});
-
-document.querySelectorAll(".moveBtn").forEach(button=>{
-    const direction = button.dataset.move;
-
-    button.addEventListener("pointerdown",e=>{
-        e.preventDefault();
-        touchMoves[direction]=true;
-    });
-
-    button.addEventListener("pointerup",()=>{
-        touchMoves[direction]=false;
-    });
-
-    button.addEventListener("pointerleave",()=>{
-        touchMoves[direction]=false;
-    });
-
-    button.addEventListener("pointercancel",()=>{
-        touchMoves[direction]=false;
-    });
-});
-
-function moving(direction) {
-    return !!touchMoves[direction] || {
-        forward:keys["w"] || keys["arrowup"],
-        back:keys["s"] || keys["arrowdown"],
-        left:keys["a"] || keys["arrowleft"],
-        right:keys["d"] || keys["arrowright"]
-    }[direction];
-}
-
-/* =========================
-   CLICK AND TOUCH EGGS
-========================= */
-
-const raycaster = new THREE.Raycaster();
-const mouse = new THREE.Vector2();
-
-function clickWorld(event) {
-    if(document.getElementById("panel").style.display==="block") return;
-
-    const rect = renderer.domElement.getBoundingClientRect();
-
-    mouse.x = ((event.clientX-rect.left)/rect.width)*2-1;
-    mouse.y = -((event.clientY-rect.top)/rect.height)*2+1;
-
-    raycaster.setFromCamera(mouse,camera);
-
-    const hits = raycaster.intersectObjects(
-        worldEggs.flatMap(e=>e.children),
-        true
-    );
-
-    if(hits.length>0) {
-        const egg = worldEggs.find(e=>
-            e===hits[0].object.parent ||
-            e.children.includes(hits[0].object)
-        );
-
-        if(egg) {
-            const distance = player.position.distanceTo(egg.position);
-            if(distance<4) pickupEgg(egg);
-            else showMessage("GET CLOSER TO THE EGG!");
-        }
-    }
-}
-
-renderer.domElement.addEventListener("pointerdown",clickWorld);
-
-/* =========================
-   GAME LOOP
-========================= */
-
-let lastTime = performance.now();
-let incomeTimer = 0;
-let llamaActive = false;
-
-function animate(now) {
-    requestAnimationFrame(animate);
-
-    const delta = Math.min((now-lastTime)/1000,0.05);
-    lastTime=now;
-
-    // Player movement
-    let dx=0;
-    let dz=0;
-
-    if(moving("forward")) dz-=1;
-    if(moving("back")) dz+=1;
-    if(moving("left")) dx-=1;
-    if(moving("right")) dx+=1;
-
-    const length=Math.sqrt(dx*dx+dz*dz);
-
-    if(length>0) {
-        dx/=length;
-        dz/=length;
-
-        player.position.x+=dx*speed*delta;
-        player.position.z+=dz*speed*delta;
-
-        player.position.x=Math.max(-29,Math.min(29,player.position.x));
-        player.position.z=Math.max(-29,Math.min(29,player.position.z));
-
-        player.rotation.y=Math.atan2(dx,dz);
-    }
-
-    // Camera follows player
-    camera.position.x += (player.position.x-camera.position.x)*delta*4;
-    camera.position.z += (player.position.z+13-camera.position.z)*delta*4;
-    camera.position.y += (13-camera.position.y)*delta*4;
-    camera.lookAt(
-        player.position.x,
-        0.5,
-        player.position.z
-    );
-
-    // Eggs floating
-    worldEggs.forEach((egg,i)=>{
-        egg.rotation.y+=delta;
-        egg.position.y=0.15+Math.sin(now/350+i)*0.12;
-    });
-
-    // Spawn one egg every 15 seconds
-    spawnTimer+=delta;
-
-    if(spawnTimer>=15) {
-        spawnTimer=0;
-        spawnEgg();
-    }
-
-    // Llama chases player while carrying an egg
-    if(carriedEgg) {
-        llamaActive=true;
-
-        const direction=new THREE.Vector3(
-            player.position.x-llama.position.x,
-            0,
-            player.position.z-llama.position.z
-        );
-
-        const distance=direction.length();
-
-        if(distance>0.01) {
-            direction.normalize();
-
-            llama.position.x+=direction.x*3.2*delta;
-            llama.position.z+=direction.z*3.2*delta;
-
-            llama.rotation.y=Math.atan2(direction.x,direction.z);
-        }
-
-        carriedEgg.position.copy(player.position);
-        carriedEgg.position.y=2.5;
-        carriedEgg.position.x+=0;
-        carriedEgg.rotation.y+=delta*2;
-
-        // Llama touches player
-        if(distance<1.4) {
-            returnCarriedEgg();
-            llamaActive=false;
-            llama.position.set(0,0,-3);
-        }
-
-        // Player reaches safe zone
-        const inSafeZone =
-            player.position.x>=7 &&
-            player.position.x<=25 &&
-            player.position.z>=-10 &&
-            player.position.z<=10;
-
-        if(inSafeZone) {
-            deliverEgg();
-            llamaActive=false;
-            llama.position.set(0,0,-3);
-        }
-    } else {
-        llamaActive=false;
-
-        // Llama returns to its starting position
-        llama.position.x+=(0-llama.position.x)*delta*0.5;
-        llama.position.z+=(-3-llama.position.z)*delta*0.5;
-    }
-
-    // Carrying egg prompt
-    const hint=document.getElementById("interactHint");
-    hint.style.display=carriedEgg ? "block" : "none";
-
-    // Animal income every 5 seconds
-    incomeTimer+=delta;
-
-    if(incomeTimer>=5) {
-        incomeTimer=0;
-
-        animals.forEach(animal=>{
-            money+=ANIMALS[animal.name].income;
-        });
-
-        updateUI();
-        saveGame();
-    }
-
-    updateUI();
-    renderer.render(scene,camera);
-}
-
-updateUI();
-saveGame();
-requestAnimationFrame(animate);
-
-/* =========================
-   RESIZE
-========================= */
-
-window.addEventListener("resize",()=>{
-    camera.aspect=window.innerWidth/window.innerHeight;
-    camera.updateProjectionMatrix();
-    renderer.setSize(window.innerWidth,window.innerHeight);
-});
-
 </script>
+
 </body>
 </html>
+
