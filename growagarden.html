@@ -1,0 +1,697 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grow a Garden</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #83c957;
+    color: white;
+    overflow-x: hidden;
+}
+
+.topbar {
+    height: 65px;
+    background: #287b35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    box-shadow: 0 4px 0 #205d2a;
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: 900;
+}
+
+.money {
+    background: #174d29;
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-weight: bold;
+}
+
+.game {
+    max-width: 1100px;
+    margin: auto;
+    padding: 20px;
+}
+
+.info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.panel {
+    background: #ffffff;
+    color: #333;
+    border-radius: 15px;
+    padding: 15px;
+    box-shadow: 0 5px 0 rgba(0,0,0,.15);
+}
+
+.garden {
+    background: #58a83e;
+    border: 8px solid #347d32;
+    border-radius: 18px;
+    padding: 18px;
+    margin-top: 20px;
+    min-height: 390px;
+}
+
+.garden-title {
+    font-size: 22px;
+    font-weight: 900;
+    margin-bottom: 15px;
+    text-shadow: 2px 2px #347d32;
+}
+
+.plots {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    max-width: 600px;
+    margin: auto;
+}
+
+.plot {
+    aspect-ratio: 1;
+    background: #8c5835;
+    border: 5px solid #684024;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: bold;
+    transition: .15s;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.plot:hover {
+    filter: brightness(1.15);
+    transform: scale(1.03);
+}
+
+.plant {
+    font-size: clamp(30px, 7vw, 55px);
+}
+
+.plot small {
+    font-size: 11px;
+    margin-top: 5px;
+}
+
+.progress {
+    width: 75%;
+    height: 7px;
+    background: #333;
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress div {
+    height: 100%;
+    background: #83ef51;
+}
+
+.controls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.action {
+    background: white;
+    color: #333;
+    border: none;
+    border-radius: 12px;
+    padding: 15px 8px;
+    font-size: 15px;
+    font-weight: 900;
+    cursor: pointer;
+    box-shadow: 0 4px 0 #bbb;
+}
+
+.action:hover {
+    background: #e9ffe2;
+}
+
+.action:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+.section {
+    margin-top: 20px;
+}
+
+.section h2 {
+    margin: 0 0 12px;
+    color: white;
+}
+
+.shop-items {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+}
+
+.seed {
+    text-align: center;
+    background: #f3f3f3;
+    color: #333;
+    border-radius: 12px;
+    padding: 12px 5px;
+}
+
+.seed .emoji {
+    font-size: 35px;
+}
+
+.seed button {
+    margin-top: 8px;
+    background: #36a83d;
+    border: none;
+    color: white;
+    padding: 9px;
+    width: 100%;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.seed button:hover {
+    background: #25812b;
+}
+
+.inventory {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.item {
+    background: #f0f0f0;
+    color: #333;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: bold;
+    min-width: 110px;
+    text-align: center;
+}
+
+.notice {
+    position: fixed;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #222;
+    padding: 13px 22px;
+    border-radius: 10px;
+    z-index: 20;
+    display: none;
+    font-weight: bold;
+    text-align: center;
+}
+
+.modal-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,.65);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 30;
+    padding: 15px;
+}
+
+.modal {
+    background: white;
+    color: #333;
+    width: 100%;
+    max-width: 450px;
+    border-radius: 16px;
+    padding: 20px;
+    max-height: 85vh;
+    overflow-y: auto;
+}
+
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.close {
+    border: none;
+    background: #e34c4c;
+    color: white;
+    border-radius: 8px;
+    padding: 9px 13px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+@media(max-width:600px) {
+    .game {
+        padding: 12px;
+    }
+
+    .topbar {
+        padding: 0 12px;
+    }
+
+    .logo {
+        font-size: 18px;
+    }
+
+    .garden {
+        padding: 10px;
+        min-height: 300px;
+    }
+
+    .plots {
+        gap: 7px;
+    }
+
+    .plot {
+        border-width: 3px;
+    }
+
+    .controls {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .shop-items {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="topbar">
+    <div class="logo">🌱 GROW A GARDEN</div>
+    <div class="money">🪙 <span id="coins">100</span></div>
+</div>
+
+<div class="game">
+
+    <div class="info">
+        <div class="panel">
+            <b>🌻 MY GARDEN</b>
+            <div style="font-size:12px;margin-top:5px">
+                Plant seeds and grow your garden!
+            </div>
+        </div>
+
+        <div class="panel">
+            🌱 Selected: <b id="selected">Carrot Seed</b>
+        </div>
+    </div>
+
+    <div class="garden">
+        <div class="garden-title">🌳 YOUR GARDEN</div>
+        <div class="plots" id="plots"></div>
+    </div>
+
+    <div class="controls">
+        <button class="action" onclick="openModal('seedModal')">🌱 SEED SHOP</button>
+        <button class="action" onclick="openModal('sellModal')">💰 SELL ITEMS</button>
+        <button class="action" onclick="openModal('inventoryModal')">🎒 INVENTORY</button>
+        <button class="action" onclick="saveGame()">💾 SAVE GAME</button>
+    </div>
+
+    <div class="section">
+        <h2>🎒 INVENTORY</h2>
+        <div class="panel inventory" id="inventory"></div>
+    </div>
+
+    <div class="section">
+        <h2>🌱 SEED SHOP</h2>
+        <div class="panel shop-items" id="shop"></div>
+    </div>
+
+</div>
+
+<div class="notice" id="notice"></div>
+
+<!-- SEED SHOP MODAL -->
+<div class="modal-bg" id="seedModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>🌱 SEED SHOP</h2>
+            <button class="close" onclick="closeModal('seedModal')">X</button>
+        </div>
+        <div class="shop-items" id="modalShop"></div>
+    </div>
+</div>
+
+<!-- SELL MODAL -->
+<div class="modal-bg" id="sellModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>💰 SELL ITEMS</h2>
+            <button class="close" onclick="closeModal('sellModal')">X</button>
+        </div>
+        <p>Sell all your harvested fruits and vegetables.</p>
+        <div id="sellInfo"></div>
+        <button class="action" style="width:100%;margin-top:15px"
+        onclick="sellAll()">SELL ALL</button>
+    </div>
+</div>
+
+<!-- INVENTORY MODAL -->
+<div class="modal-bg" id="inventoryModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h2>🎒 INVENTORY</h2>
+            <button class="close" onclick="closeModal('inventoryModal')">X</button>
+        </div>
+        <div class="inventory" id="modalInventory"></div>
+    </div>
+</div>
+
+<script>
+const seeds = {
+    Carrot: {
+        price: 10,
+        grow: 10,
+        reward: 20,
+        emoji: "🥕",
+        plant: "🌱"
+    },
+    Strawberry: {
+        price: 50,
+        grow: 20,
+        reward: 85,
+        emoji: "🍓",
+        plant: "🌿"
+    },
+    Blueberry: {
+        price: 100,
+        grow: 30,
+        reward: 160,
+        emoji: "🫐",
+        plant: "🫐"
+    }
+};
+
+let coins = 100;
+let selected = "Carrot";
+let inventory = {
+    Carrot: 1,
+    Strawberry: 0,
+    Blueberry: 0
+};
+
+let produce = {
+    Carrot: 0,
+    Strawberry: 0,
+    Blueberry: 0
+};
+
+let plots = Array(9).fill(null);
+
+function notify(message) {
+    const n = document.getElementById("notice");
+    n.textContent = message;
+    n.style.display = "block";
+
+    clearTimeout(window.noticeTimer);
+    window.noticeTimer = setTimeout(() => {
+        n.style.display = "none";
+    }, 2000);
+}
+
+function openModal(id) {
+    document.getElementById(id).style.display = "flex";
+    renderAll();
+}
+
+function closeModal(id) {
+    document.getElementById(id).style.display = "none";
+}
+
+function buySeed(name) {
+    const seed = seeds[name];
+
+    if (coins < seed.price) {
+        notify("NOT ENOUGH COINS!");
+        return;
+    }
+
+    coins -= seed.price;
+    inventory[name]++;
+    selected = name;
+
+    notify("BOUGHT " + name.toUpperCase() + " SEED!");
+
+    renderAll();
+    saveGame();
+}
+
+function selectSeed(name) {
+    if (inventory[name] <= 0) {
+        notify("YOU DON'T HAVE THIS SEED!");
+        return;
+    }
+
+    selected = name;
+    notify(name.toUpperCase() + " SELECTED!");
+    renderAll();
+}
+
+function clickPlot(index) {
+    let plot = plots[index];
+
+    if (!plot) {
+        if (inventory[selected] <= 0) {
+            notify("NO SEEDS! BUY SOME SEEDS FIRST.");
+            return;
+        }
+
+        inventory[selected]--;
+
+        plots[index] = {
+            name: selected,
+            planted: Date.now()
+        };
+
+        notify(selected.toUpperCase() + " PLANTED!");
+        renderAll();
+        saveGame();
+        return;
+    }
+
+    const seed = seeds[plot.name];
+    const elapsed = (Date.now() - plot.planted) / 1000;
+
+    if (elapsed >= seed.grow) {
+        produce[plot.name]++;
+        plots[index] = null;
+
+        notify("HARVESTED " + plot.name.toUpperCase() + "!");
+        renderAll();
+        saveGame();
+    } else {
+        const remaining = Math.ceil(seed.grow - elapsed);
+        notify("NOT READY! " + remaining + " SECONDS LEFT.");
+    }
+}
+
+function renderPlots() {
+    const container = document.getElementById("plots");
+    container.innerHTML = "";
+
+    plots.forEach((plot, index) => {
+        const div = document.createElement("div");
+        div.className = "plot";
+
+        if (!plot) {
+            div.innerHTML = `
+                <div style="font-size:35px">＋</div>
+                <small>EMPTY PLOT</small>
+            `;
+        } else {
+            const seed = seeds[plot.name];
+            const elapsed = (Date.now() - plot.planted) / 1000;
+            const progress = Math.min(100, elapsed / seed.grow * 100);
+            const ready = progress >= 100;
+
+            div.innerHTML = `
+                <div class="plant">${ready ? seed.emoji : seed.plant}</div>
+                <div>${ready ? "READY!" : plot.name}</div>
+                <div class="progress">
+                    <div style="width:${progress}%"></div>
+                </div>
+                <small>${ready ? "CLICK TO HARVEST" :
+                    Math.ceil(seed.grow - elapsed) + "s LEFT"}</small>
+            `;
+        }
+
+        div.onclick = () => clickPlot(index);
+        container.appendChild(div);
+    });
+}
+
+function renderShop() {
+    const containers = [
+        document.getElementById("shop"),
+        document.getElementById("modalShop")
+    ];
+
+    containers.forEach(container => {
+        container.innerHTML = "";
+
+        Object.keys(seeds).forEach(name => {
+            const seed = seeds[name];
+
+            const div = document.createElement("div");
+            div.className = "seed";
+
+            div.innerHTML = `
+                <div class="emoji">${seed.emoji}</div>
+                <b>${name} Seed</b>
+                <p>🪙 ${seed.price}</p>
+                <button>BUY</button>
+            `;
+
+            div.querySelector("button").onclick = () => buySeed(name);
+            container.appendChild(div);
+        });
+    });
+}
+
+function renderInventory() {
+    const containers = [
+        document.getElementById("inventory"),
+        document.getElementById("modalInventory")
+    ];
+
+    containers.forEach(container => {
+        container.innerHTML = "";
+
+        Object.keys(seeds).forEach(name => {
+            const div = document.createElement("div");
+            div.className = "item";
+
+            div.innerHTML = `
+                ${seeds[name].emoji}<br>
+                ${name}<br>
+                Seeds: ${inventory[name]}<br>
+                Harvest: ${produce[name]}
+                <br>
+                <button style="margin-top:7px;cursor:pointer"
+                ${inventory[name] <= 0 ? "disabled" : ""}
+                >SELECT</button>
+            `;
+
+            div.querySelector("button").onclick = () => selectSeed(name);
+            container.appendChild(div);
+        });
+    });
+}
+
+function sellAll() {
+    let earned = 0;
+
+    Object.keys(produce).forEach(name => {
+        earned += produce[name] * seeds[name].reward;
+        produce[name] = 0;
+    });
+
+    if (earned === 0) {
+        notify("NOTHING TO SELL!");
+        return;
+    }
+
+    coins += earned;
+
+    notify("SOLD EVERYTHING! +" + earned + " COINS");
+    renderAll();
+    saveGame();
+}
+
+function renderAll() {
+    document.getElementById("coins").textContent = coins;
+    document.getElementById("selected").textContent = selected + " Seed";
+
+    renderPlots();
+    renderShop();
+    renderInventory();
+
+    let total = 0;
+
+    Object.keys(produce).forEach(name => {
+        total += produce[name] * seeds[name].reward;
+    });
+
+    document.getElementById("sellInfo").innerHTML =
+        "<b>Items value: 🪙 " + total + "</b>";
+}
+
+function saveGame() {
+    const data = {
+        coins,
+        selected,
+        inventory,
+        produce,
+        plots
+    };
+
+    localStorage.setItem("growGardenSave", JSON.stringify(data));
+    notify("GAME SAVED!");
+}
+
+function loadGame() {
+    const saved = localStorage.getItem("growGardenSave");
+
+    if (!saved) return;
+
+    try {
+        const data = JSON.parse(saved);
+
+        coins = data.coins ?? 100;
+        selected = data.selected ?? "Carrot";
+        inventory = data.inventory ?? inventory;
+        produce = data.produce ?? produce;
+        plots = data.plots ?? plots;
+    } catch (error) {
+        console.log("Save file could not be loaded.");
+    }
+}
+
+loadGame();
+renderAll();
+
+setInterval(() => {
+    renderPlots();
+}, 500);
+</script>
+
+</body>
+</html>
