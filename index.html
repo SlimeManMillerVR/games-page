@@ -3,353 +3,96 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Dandy's World</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Game Hub</title>
 
 <style>
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: Arial, sans-serif;
-    user-select: none;
+    box-sizing: border-box;
 }
 
 body {
-    overflow: hidden;
-    background: #17151a;
-    color: white;
-    touch-action: none;
-}
-
-canvas {
-    display: block;
-}
-
-/* MAIN UI */
-
-#ui {
-    position: fixed;
-    inset: 0;
-    pointer-events: none;
-}
-
-button {
-    cursor: pointer;
-    pointer-events: auto;
-}
-
-/* LEFT MENU */
-
-.left-menu {
-    position: absolute;
-    top: 19%;
-    left: 20px;
+    min-height: 100vh;
+    background: #777777;
+    font-family: Arial, Helvetica, sans-serif;
     display: flex;
-    flex-direction: column;
-    gap: 10px;
-}
-
-.menu-button {
-    width: 110px;
-    height: 108px;
-    background: linear-gradient(#414141,#191919);
-    border: 5px solid #050505;
-    border-radius: 12px;
-    color: white;
-    font-size: 13px;
-    font-weight: 900;
-    text-shadow: 1px 2px black;
-    display: flex;
-    flex-direction: column;
     justify-content: center;
     align-items: center;
-    gap: 5px;
-    box-shadow: 0 3px 0 #777;
+    overflow: hidden;
 }
 
-.menu-icon {
-    font-size: 43px;
-    line-height: 45px;
+/* Background rectangles */
+.background {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(5, 1fr);
+    gap: 8px;
+    padding: 8px;
+    z-index: 0;
 }
 
-/* BOTTOM LEFT */
+.background div {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.04);
+}
 
-.resources {
-    position: absolute;
-    left: 25px;
-    bottom: 20px;
+.background div:nth-child(3n) {
+    background: rgba(0,0,0,0.07);
+}
+
+.background div:nth-child(4n) {
+    background: rgba(255,255,255,0.12);
+}
+
+/* Main buttons */
+.menu {
+    position: relative;
+    z-index: 1;
     display: flex;
     flex-direction: column;
-    gap: 7px;
+    gap: 18px;
+    width: 280px;
+    max-width: 85%;
 }
 
-.resource {
-    position: relative;
-    width: 170px;
-    height: 76px;
-    border: 5px solid #050505;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 5px 12px;
-    font-size: 37px;
-    font-weight: 900;
-    text-shadow: 2px 2px black;
-}
-
-.resource:first-child {
-    background: linear-gradient(90deg,#4d190d,#24541c);
-}
-
-.resource:last-child {
-    background: linear-gradient(90deg,#252525,#444);
-}
-
-.resource-icon {
-    font-size: 35px;
-}
-
-.plus {
-    position: absolute;
-    left: -20px;
-    top: -18px;
-    width: 43px;
-    height: 43px;
-    border-radius: 50%;
-    border: 4px solid black;
-    background: #36ff58;
+.menu button {
+    width: 100%;
+    height: 65px;
+    background: #36c759;
     color: white;
-    font-size: 25px;
+    border: none;
+    border-radius: 5px;
+    font-size: 20px;
     font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-/* RIGHT BUTTONS */
-
-.right-menu {
-    position: absolute;
-    right: 18px;
-    bottom: 20px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
+.menu button:hover:not(:disabled) {
+    background: #28a745;
+    transform: scale(1.06);
 }
 
-.right-button {
-    width: 110px;
-    height: 110px;
-    border: 5px solid #050505;
-    border-radius: 12px;
-    background: linear-gradient(#444,#181818);
-    color: white;
-    font-size: 48px;
-    position: relative;
+.menu button:active:not(:disabled) {
+    transform: scale(0.96);
 }
 
-.alert {
-    position: absolute;
-    top: -17px;
-    left: -12px;
-    background: #ed2638;
-    border: 4px solid black;
-    border-radius: 50%;
-    width: 40px;
-    height: 40px;
-    font-size: 24px;
-    display: grid;
-    place-items: center;
+.menu button:disabled {
+    cursor: default;
+    opacity: 0.8;
 }
 
-/* CENTER MESSAGE */
-
-#popup {
-    display: none;
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    transform: translate(-50%,-50%);
-    width: min(360px,85vw);
-    padding: 25px;
-    background: #29222e;
-    border: 5px solid #080808;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 0 0 3px #e9d6ae;
-    pointer-events: auto;
-}
-
-#popup h2 {
-    font-size: 27px;
-    margin-bottom: 13px;
-}
-
-#popup p {
-    color: #e7d4b2;
-    font-weight: bold;
-}
-
-#closePopup {
-    position: absolute;
-    top: -15px;
-    right: -15px;
-    width: 38px;
-    height: 38px;
-    border-radius: 9px;
-    background: #ec414b;
-    color: white;
-    font-size: 22px;
-    border: 3px solid black;
-}
-
-/* MOVEMENT CONTROLS */
-
-#movement {
-    position: absolute;
-    bottom: 24px;
-    left: 230px;
-    display: grid;
-    grid-template-columns: 48px 48px 48px;
-    grid-template-rows: 48px 48px 48px;
-    gap: 5px;
-    pointer-events: auto;
-}
-
-.move {
-    background: rgba(25,25,25,.8);
-    color: white;
-    border: 3px solid black;
-    outline: 2px solid #777;
-    border-radius: 12px;
-    font-size: 23px;
-    font-weight: bold;
-    touch-action: none;
-}
-
-#up { grid-column: 2; grid-row: 1; }
-#left { grid-column: 1; grid-row: 2; }
-#down { grid-column: 2; grid-row: 2; }
-#right { grid-column: 3; grid-row: 2; }
-
-#look {
-    position: absolute;
-    right: 155px;
-    bottom: 35px;
-    width: 115px;
-    height: 115px;
-    border-radius: 50%;
-    background: rgba(20,20,20,.35);
-    border: 3px solid rgba(0,0,0,.8);
-    outline: 2px solid #777;
-    color: #ddd;
-    font-size: 12px;
-    display: grid;
-    place-items: center;
-    pointer-events: auto;
-    touch-action: none;
-}
-
-/* TOP */
-
-#username {
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 23px;
-    font-weight: 900;
-    text-shadow: 3px 3px black;
-}
-
-@media(max-width:700px) {
-    .left-menu {
-        top: 15%;
-        left: 8px;
-        gap: 6px;
+@media (max-height: 550px) {
+    .menu {
+        gap: 8px;
     }
 
-    .menu-button {
-        width: 72px;
-        height: 75px;
-        font-size: 9px;
-        border-width: 3px;
-    }
-
-    .menu-icon {
-        font-size: 29px;
-        line-height: 30px;
-    }
-
-    .resources {
-        left: 12px;
-        bottom: 12px;
-    }
-
-    .resource {
-        width: 105px;
+    .menu button {
         height: 48px;
-        font-size: 24px;
-        gap: 6px;
-        padding: 3px 7px;
-        border-width: 3px;
-    }
-
-    .resource-icon {
-        font-size: 24px;
-    }
-
-    .plus {
-        width: 29px;
-        height: 29px;
-        font-size: 17px;
-        left: -11px;
-        top: -12px;
-        border-width: 2px;
-    }
-
-    .right-menu {
-        right: 8px;
-        bottom: 12px;
-        gap: 7px;
-    }
-
-    .right-button {
-        width: 65px;
-        height: 65px;
-        font-size: 31px;
-        border-width: 3px;
-    }
-
-    .alert {
-        width: 27px;
-        height: 27px;
-        font-size: 17px;
-        border-width: 2px;
-    }
-
-    #movement {
-        left: 125px;
-        bottom: 12px;
-        grid-template-columns: 37px 37px 37px;
-        grid-template-rows: 37px 37px 37px;
-        gap: 3px;
-    }
-
-    .move {
-        font-size: 17px;
-        border-width: 2px;
-    }
-
-    #look {
-        right: 80px;
-        bottom: 155px;
-        width: 85px;
-        height: 85px;
-        font-size: 10px;
-    }
-
-    #username {
-        font-size: 17px;
     }
 }
 </style>
@@ -357,646 +100,31 @@ button {
 
 <body>
 
-<div id="ui">
+<div class="background">
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+    <div></div><div></div><div></div>
+</div>
 
-    <div id="username">DANDY'S WORLD</div>
+<div class="menu">
 
-    <!-- LEFT MENU -->
+    <button onclick="window.location.href='dandy.html'">
+        DANDY
+    </button>
 
-    <div class="left-menu">
-
-        <button class="menu-button" onclick="openPopup('LOADOUT')">
-            <span class="menu-icon">♥</span>
-            LOADOUT
-        </button>
-
-        <button class="menu-button" onclick="openPopup('RESEARCH')">
-            <span class="menu-icon">♜</span>
-            RESEARCH
-        </button>
-
-        <button class="menu-button" onclick="openPopup('JOURNAL')">
-            <span class="menu-icon">▤</span>
-            JOURNAL
-        </button>
-
-    </div>
-
-    <!-- RESOURCES -->
-
-    <div class="resources">
-
-        <div class="resource">
-            <button class="plus" onclick="openPopup('SHOP')">+</button>
-            <span class="resource-icon">🍎</span>
-            <span>0</span>
-        </div>
-
-        <div class="resource">
-            <button class="plus" onclick="openPopup('SHOP')">+</button>
-            <span class="resource-icon">💧</span>
-            <span>164</span>
-        </div>
-
-    </div>
-
-    <!-- RIGHT MENU -->
-
-    <div class="right-menu">
-
-        <button class="right-button" onclick="openPopup('MAIL')">
-            <span class="alert">!</span>
-            ✉
-        </button>
-
-        <button class="right-button" onclick="openPopup('QUESTS')">
-            ❕
-        </button>
-
-    </div>
-
-    <!-- MOVEMENT -->
-
-    <div id="movement">
-        <button class="move" id="up">▲</button>
-        <button class="move" id="left">◀</button>
-        <button class="move" id="down">▼</button>
-        <button class="move" id="right">▶</button>
-    </div>
-
-    <div id="look">LOOK</div>
-
-    <!-- POPUP -->
-
-    <div id="popup">
-        <button id="closePopup" onclick="closePopup()">X</button>
-        <h2 id="popupTitle">COMING SOON</h2>
-        <p>THIS FEATURE IS COMING SOON!</p>
-    </div>
+    <button disabled>COMING SOON</button>
+    <button disabled>COMING SOON</button>
+    <button disabled>COMING SOON</button>
+    <button disabled>COMING SOON</button>
 
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-
-<script>
-
-// ===================================
-// THREE JS SETUP
-// ===================================
-
-const scene = new THREE.Scene();
-
-scene.background = new THREE.Color(0x29272c);
-scene.fog = new THREE.Fog(0x29272c, 35, 100);
-
-const camera = new THREE.PerspectiveCamera(
-    70,
-    innerWidth / innerHeight,
-    0.1,
-    150
-);
-
-const renderer = new THREE.WebGLRenderer({
-    antialias: true
-});
-
-renderer.setSize(innerWidth,innerHeight);
-renderer.setPixelRatio(Math.min(devicePixelRatio,2));
-renderer.shadowMap.enabled = true;
-renderer.shadowMap.type = THREE.PCFSoftShadowMap;
-
-document.body.appendChild(renderer.domElement);
-
-// LIGHTING
-
-scene.add(new THREE.HemisphereLight(0xffffff,0x53424b,2));
-
-const mainLight = new THREE.DirectionalLight(0xffffff,2);
-mainLight.position.set(0,20,10);
-mainLight.castShadow = true;
-scene.add(mainLight);
-
-// ===================================
-// MATERIALS
-// ===================================
-
-function material(color) {
-    return new THREE.MeshStandardMaterial({
-        color: color,
-        roughness: 0.85
-    });
-}
-
-function block(w,h,d,color,x,y,z) {
-
-    const mesh = new THREE.Mesh(
-        new THREE.BoxGeometry(w,h,d),
-        material(color)
-    );
-
-    mesh.position.set(x,y,z);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-
-    scene.add(mesh);
-    return mesh;
-}
-
-function sphere(radius,color,x,y,z) {
-
-    const mesh = new THREE.Mesh(
-        new THREE.SphereGeometry(radius,20,16),
-        material(color)
-    );
-
-    mesh.position.set(x,y,z);
-    mesh.castShadow = true;
-    scene.add(mesh);
-
-    return mesh;
-}
-
-// ===================================
-// LOBBY FLOOR
-// ===================================
-
-// Long wooden floor
-
-block(30,1,110,0x503020,0,-0.6,-25);
-
-// Wooden floor planks
-
-for(let z=-77;z<29;z+=2) {
-
-    block(
-        29.8,
-        0.08,
-        1.9,
-        (Math.abs(z)%4===0)?0x69452d:0x795035,
-        0,-0.03,z
-    );
-
-    block(29.8,0.035,0.04,0x302019,0,0.03,z+1);
-}
-
-// SIDE WALLS
-
-block(1,13,110,0x7c8290,-15,6,-25);
-block(1,13,110,0x8a718c,15,6,-25);
-
-// WALL BOTTOM TRIMS
-
-block(0.5,1,110,0x3a2927,-14.4,0.5,-25);
-block(0.5,1,110,0x3a2927,14.4,0.5,-25);
-
-// CEILING
-
-block(30,1,110,0x302d35,0,13,-25);
-
-// ===================================
-// WALL DECORATIONS
-// ===================================
-
-for(let z=-70;z<20;z+=12) {
-
-    // Left posters
-
-    block(0.12,5,4,0xd2c7ad,-14.35,7,z);
-
-    block(0.15,0.4,3.3,0x513c46,-14.2,9,z);
-
-    // Right posters
-
-    block(0.12,5,4,0xd6c2db,14.35,7,z);
-
-    block(0.15,0.4,3.3,0x55384f,14.2,9,z);
-
-    // Decorations
-
-    sphere(0.5,0xb8a05d,-13.8,2,z+3);
-    sphere(0.5,0xb8a05d,13.8,2,z-3);
-}
-
-// ===================================
-// WINDOWS
-// ===================================
-
-for(let z=-65;z<20;z+=24) {
-
-    block(0.15,6,9,0x8cbbc6,-14.3,7,z);
-    block(0.15,6,9,0x8cbbc6,14.3,7,z);
-
-    block(0.3,0.2,9,0x493b35,-14,7,z);
-    block(0.3,0.2,9,0x493b35,14,7,z);
-}
-
-// ===================================
-// CEILING LIGHTS
-// ===================================
-
-for(let z=-70;z<25;z+=12) {
-
-    block(2,0.4,3,0xead7a8,0,12.3,z);
-
-    const lamp = new THREE.PointLight(
-        0xffe2b5,
-        1.3,
-        22
-    );
-
-    lamp.position.set(0,11,z);
-    scene.add(lamp);
-}
-
-// Small ceiling decorations
-
-for(let z=-65;z<20;z+=8) {
-
-    sphere(0.16,0xe8c95d,-2,12,z);
-    sphere(0.16,0x72d88c,0,12,z);
-    sphere(0.16,0xe56b6b,2,12,z);
-
-}
-
-// ===================================
-// CHRISTMAS DECORATIONS
-// ===================================
-
-for(let z=-60;z<20;z+=18) {
-
-    const giftColors=[0xb94242,0x3c9a6d,0x7151aa];
-
-    for(let i=0;i<3;i++) {
-
-        const x=i%2===0?-12:12;
-
-        block(
-            1.8,1.8,1.8,
-            giftColors[i],
-            x,0.9,z+i*2
-        );
-
-        block(
-            0.3,1.9,1.9,
-            0xe9d28c,
-            x,0.9,z+i*2
-        );
-    }
-}
-
-// ===================================
-// LOBBY END AREA
-// ===================================
-
-block(28,1,16,0x9b7b59,0,0.1,-82);
-
-block(26,10,1,0x7b4b4b,0,5,-90);
-
-block(8,8,1,0x403040,0,4.5,-89);
-
-block(7,7,0.3,0x17151b,0,4.5,-88.3);
-
-// End decoration
-
-block(12,1,4,0xc3a46c,0,10,-87);
-
-block(1,5,1,0xd5b777,-6,7,-87);
-block(1,5,1,0xd5b777,6,7,-87);
-
-// ===================================
-// ELEVATORS
-// ===================================
-
-function makeElevator(x,z) {
-
-    block(6,8,0.8,0x9a718e,x,4,z);
-
-    block(5,6,0.25,0x25202b,x,3.5,z+0.5);
-
-    block(0.3,8,0.5,0xf0d59c,x-3,4,z+0.3);
-    block(0.3,8,0.5,0xf0d59c,x+3,4,z+0.3);
-
-    block(6.5,0.6,1,0x493644,x,8,z);
-
-    // Top sign
-
-    block(5,1.2,0.4,0x27202d,x,9,z+0.6);
-}
-
-makeElevator(-9,-76);
-makeElevator(9,-76);
-
-// ===================================
-// SHOP
-// ===================================
-
-block(8,5,1,0x906d9c,-10,2.5,-43);
-block(9,0.5,2,0xe6c47b,-10,5,-43);
-
-// ===================================
-// SINGLE GREY CHARACTER
-// ===================================
-
-const player = new THREE.Group();
-
-const grey = material(0x858585);
-const darkGrey = material(0x626262);
-
-// Body
-
-const body = new THREE.Mesh(
-    new THREE.BoxGeometry(0.9,1.3,0.55),
-    grey
-);
-
-body.position.y=1.25;
-body.castShadow=true;
-player.add(body);
-
-// Head
-
-const head = new THREE.Mesh(
-    new THREE.SphereGeometry(0.43,24,20),
-    grey
-);
-
-head.position.y=2.25;
-head.castShadow=true;
-player.add(head);
-
-// Arms
-
-const arms=[];
-
-for(let side of [-1,1]) {
-
-    const arm = new THREE.Mesh(
-        new THREE.BoxGeometry(0.28,1,0.3),
-        darkGrey
-    );
-
-    arm.position.set(side*0.62,1.3,0);
-    arm.castShadow=true;
-
-    player.add(arm);
-    arms.push(arm);
-}
-
-// Legs
-
-const legs=[];
-
-for(let side of [-1,1]) {
-
-    const leg = new THREE.Mesh(
-        new THREE.BoxGeometry(0.34,0.9,0.4),
-        darkGrey
-    );
-
-    leg.position.set(side*0.24,0.45,0);
-    leg.castShadow=true;
-
-    player.add(leg);
-    legs.push(leg);
-}
-
-scene.add(player);
-
-player.position.set(0,0,12);
-
-// ===================================
-// CAMERA
-// ===================================
-
-let yaw=0;
-let pitch=-0.08;
-
-const cameraDistance=7;
-
-function updateCamera() {
-
-    const target=new THREE.Vector3(
-        player.position.x+Math.sin(yaw)*cameraDistance,
-        player.position.y+2.9-pitch*5,
-        player.position.z+Math.cos(yaw)*cameraDistance
-    );
-
-    camera.position.lerp(target,0.16);
-
-    camera.lookAt(
-        player.position.x,
-        player.position.y+1.4,
-        player.position.z
-    );
-}
-
-// ===================================
-// MOVEMENT
-// ===================================
-
-const keys={};
-
-const touch={
-    forward:false,
-    back:false,
-    left:false,
-    right:false
-};
-
-document.addEventListener("keydown",e=>{
-    keys[e.key.toLowerCase()]=true;
-});
-
-document.addEventListener("keyup",e=>{
-    keys[e.key.toLowerCase()]=false;
-});
-
-// Mobile AND desktop arrow buttons
-
-function bindButton(id,name) {
-
-    const button=document.getElementById(id);
-
-    button.addEventListener("pointerdown",e=>{
-        e.preventDefault();
-        touch[name]=true;
-        button.setPointerCapture(e.pointerId);
-    });
-
-    function release() {
-        touch[name]=false;
-    }
-
-    button.addEventListener("pointerup",release);
-    button.addEventListener("pointercancel",release);
-    button.addEventListener("lostpointercapture",release);
-}
-
-bindButton("up","forward");
-bindButton("down","back");
-bindButton("left","left");
-bindButton("right","right");
-
-// ===================================
-// LOOK CONTROLS
-// ===================================
-
-const look=document.getElementById("look");
-
-let looking=false;
-let lastX=0;
-let lastY=0;
-
-look.addEventListener("pointerdown",e=>{
-    looking=true;
-    lastX=e.clientX;
-    lastY=e.clientY;
-    look.setPointerCapture(e.pointerId);
-});
-
-look.addEventListener("pointermove",e=>{
-
-    if(!looking)return;
-
-    const dx=e.clientX-lastX;
-    const dy=e.clientY-lastY;
-
-    yaw-=dx*0.007;
-    pitch-=dy*0.003;
-
-    pitch=Math.max(-0.4,Math.min(0.4,pitch));
-
-    lastX=e.clientX;
-    lastY=e.clientY;
-});
-
-look.addEventListener("pointerup",()=>looking=false);
-look.addEventListener("pointercancel",()=>looking=false);
-
-// Desktop mouse camera
-
-renderer.domElement.addEventListener("click",()=>{
-
-    if(innerWidth>700) {
-        renderer.domElement.requestPointerLock();
-    }
-
-});
-
-document.addEventListener("mousemove",e=>{
-
-    if(document.pointerLockElement===renderer.domElement) {
-
-        yaw-=e.movementX*0.002;
-        pitch-=e.movementY*0.0015;
-
-        pitch=Math.max(-0.4,Math.min(0.4,pitch));
-    }
-
-});
-
-// ===================================
-// INTERACTION GUI
-// ===================================
-
-function openPopup(name) {
-
-    document.getElementById("popupTitle").innerText=name;
-
-    document.getElementById("popup").style.display="block";
-}
-
-function closePopup() {
-
-    document.getElementById("popup").style.display="none";
-}
-
-// ===================================
-// ANIMATION
-// ===================================
-
-let walkTime=0;
-
-function animate() {
-
-    requestAnimationFrame(animate);
-
-    let forward=0;
-    let side=0;
-
-    if(keys["w"]||keys["arrowup"]||touch.forward) forward++;
-    if(keys["s"]||keys["arrowdown"]||touch.back) forward--;
-
-    if(keys["a"]||keys["arrowleft"]||touch.left) side--;
-    if(keys["d"]||keys["arrowright"]||touch.right) side++;
-
-    const length=Math.hypot(forward,side);
-
-    if(length>0) {
-
-        forward/=length;
-        side/=length;
-
-        const speed=0.13;
-
-        const dx=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed;
-        const dz=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed;
-
-        const nextX=player.position.x+dx;
-        const nextZ=player.position.z+dz;
-
-        // Lobby boundaries
-
-        if(nextX>-13 && nextX<13) {
-            player.position.x=nextX;
-        }
-
-        if(nextZ>-87 && nextZ<25) {
-            player.position.z=nextZ;
-        }
-
-        walkTime+=0.15;
-
-        legs[0].rotation.x=Math.sin(walkTime)*0.6;
-        legs[1].rotation.x=-Math.sin(walkTime)*0.6;
-
-        arms[0].rotation.x=-Math.sin(walkTime)*0.35;
-        arms[1].rotation.x=Math.sin(walkTime)*0.35;
-
-        body.position.y=1.25+Math.abs(Math.sin(walkTime))*0.05;
-
-    } else {
-
-        legs.forEach(l=>l.rotation.x=0);
-        arms.forEach(a=>a.rotation.x=0);
-
-        body.position.y=1.25;
-    }
-
-    player.rotation.y=yaw;
-
-    updateCamera();
-
-    renderer.render(scene,camera);
-}
-
-animate();
-
-// ===================================
-// RESIZE
-// ===================================
-
-window.addEventListener("resize",()=>{
-
-    camera.aspect=innerWidth/innerHeight;
-    camera.updateProjectionMatrix();
-
-    renderer.setSize(innerWidth,innerHeight);
-
-});
-
-</script>
-
 </body>
 </html>
-
