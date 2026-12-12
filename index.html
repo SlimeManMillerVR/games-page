@@ -1,10 +1,11 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Game Hub</title>
+<title>My Website</title>
 
 <style>
 * {
@@ -23,7 +24,6 @@ body {
     overflow: hidden;
 }
 
-/* Background rectangles */
 .background {
     position: fixed;
     inset: 0;
@@ -48,7 +48,6 @@ body {
     background: rgba(255,255,255,0.12);
 }
 
-/* Main buttons */
 .menu {
     position: relative;
     z-index: 1;
@@ -59,8 +58,7 @@ body {
     max-width: 85%;
 }
 
-.menu button {
-    width: 100%;
+button {
     height: 65px;
     background: #36c759;
     color: white;
@@ -72,18 +70,58 @@ body {
     transition: 0.2s;
 }
 
-.menu button:hover:not(:disabled) {
+.menu button {
+    width: 100%;
+}
+
+button:hover:not(:disabled) {
     background: #28a745;
-    transform: scale(1.06);
+    transform: scale(1.05);
 }
 
-.menu button:active:not(:disabled) {
-    transform: scale(0.96);
-}
-
-.menu button:disabled {
+button:disabled {
     cursor: default;
     opacity: 0.8;
+}
+
+/* WARNING WINDOW */
+.warning-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+    padding: 20px;
+}
+
+.warning-box {
+    background: #555;
+    border: 3px solid white;
+    width: 420px;
+    max-width: 100%;
+    padding: 35px 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 0 25px rgba(0,0,0,0.5);
+}
+
+.warning-box h1 {
+    font-size: 30px;
+    margin-bottom: 25px;
+}
+
+.warning-box p {
+    font-size: 16px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.play-button {
+    width: 100%;
+    margin-top: 25px;
+    background: #36c759;
 }
 
 @media (max-height: 550px) {
@@ -114,17 +152,41 @@ body {
 </div>
 
 <div class="menu">
-
-    <button onclick="window.location.href='dandy.html'">
-        DANDY
-    </button>
-
+    <button onclick="openWarning()">DANDY</button>
     <button disabled>COMING SOON</button>
     <button disabled>COMING SOON</button>
     <button disabled>COMING SOON</button>
     <button disabled>COMING SOON</button>
-
 </div>
+
+<!-- WARNING -->
+<div class="warning-overlay" id="warning">
+    <div class="warning-box">
+
+        <h1>WARNING!</h1>
+
+        <p>THIS GAME IS IN EARLY ALPHA</p>
+
+        <p>THERE MAY BE GLITCHES</p>
+
+        <p>IT MAY BE MISSING A LOT OF GAMEPLAY FEATURES</p>
+
+        <button class="play-button" onclick="playGame()">
+            PLAY
+        </button>
+
+    </div>
+</div>
+
+<script>
+function openWarning() {
+    document.getElementById("warning").style.display = "flex";
+}
+
+function playGame() {
+    window.location.href = "dandy.html";
+}
+</script>
 
 </body>
 </html>
