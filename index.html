@@ -5,7 +5,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Website</title>
+<title>Game Hub</title>
 
 <style>
 * {
@@ -97,6 +97,7 @@ button:disabled {
 }
 
 .warning-box {
+    position: relative;
     background: #555;
     border: 3px solid white;
     width: 420px;
@@ -116,6 +117,27 @@ button:disabled {
     font-size: 16px;
     font-weight: bold;
     margin: 15px 0;
+}
+
+/* CLOSE BUTTON */
+.close-button {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    width: 35px;
+    height: 35px;
+    background: #168cff;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    font-size: 23px;
+    line-height: 35px;
+    cursor: pointer;
+    padding: 0;
+}
+
+.close-button:hover {
+    background: #0066cc;
 }
 
 .play-button {
@@ -161,7 +183,10 @@ button:disabled {
 
 <!-- WARNING -->
 <div class="warning-overlay" id="warning">
+
     <div class="warning-box">
+
+        <button class="close-button" onclick="closeWarning()">X</button>
 
         <h1>WARNING!</h1>
 
@@ -176,11 +201,16 @@ button:disabled {
         </button>
 
     </div>
+
 </div>
 
 <script>
 function openWarning() {
     document.getElementById("warning").style.display = "flex";
+}
+
+function closeWarning() {
+    document.getElementById("warning").style.display = "none";
 }
 
 function playGame() {
