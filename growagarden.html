@@ -4,694 +4,914 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Grow a Garden</title>
+<title>Grow a Garden 3D</title>
 
 <style>
-* {
-    box-sizing: border-box;
+*{box-sizing:border-box}
+body{
+    margin:0;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+    background:#87ceeb;
+    user-select:none;
+}
+canvas{display:block}
+
+#topbar{
+    position:absolute;
+    top:10px;
+    left:10px;
+    right:10px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    pointer-events:none;
+}
+#logo,#money{
+    background:#277d35;
+    color:white;
+    padding:13px 18px;
+    border-radius:12px;
+    font-weight:900;
+    box-shadow:0 4px #185525;
+    font-size:15px;
+}
+#money{background:#185b32}
+
+#menu{
+    position:absolute;
+    top:75px;
+    left:10px;
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+}
+button{
+    border:0;
+    cursor:pointer;
+    font-weight:900;
+    font-size:13px;
+    border-radius:9px;
+    padding:12px;
+    background:white;
+    color:#286a30;
+    box-shadow:0 4px #aaa;
+}
+button:active{
+    transform:translateY(3px);
+    box-shadow:none;
+}
+#menu button{min-width:125px}
+
+#help{
+    position:absolute;
+    top:12px;
+    left:50%;
+    transform:translateX(-50%);
+    background:rgba(0,0,0,.55);
+    color:white;
+    padding:10px 14px;
+    border-radius:10px;
+    font-size:12px;
+    text-align:center;
 }
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #83c957;
-    color: white;
-    overflow-x: hidden;
+#message{
+    position:absolute;
+    top:110px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#222;
+    color:white;
+    padding:12px 20px;
+    border-radius:10px;
+    display:none;
+    text-align:center;
+    font-weight:bold;
+    z-index:10;
 }
 
-.topbar {
-    height: 65px;
-    background: #287b35;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 20px;
-    box-shadow: 0 4px 0 #205d2a;
-    position: relative;
-    z-index: 5;
+#interaction{
+    position:absolute;
+    bottom:25px;
+    left:50%;
+    transform:translateX(-50%);
+    background:#287d35;
+    color:white;
+    padding:15px 28px;
+    box-shadow:0 5px #175324;
 }
 
-.logo {
-    font-size: 23px;
-    font-weight: 900;
+#mobileControls{
+    position:absolute;
+    bottom:20px;
+    left:15px;
+    display:none;
+    width:145px;
+    height:120px;
+}
+.move{
+    position:absolute;
+    width:43px;
+    height:43px;
+    padding:0;
+    font-size:22px;
+    background:rgba(255,255,255,.85);
+}
+#up{left:48px;top:0}
+#down{left:48px;bottom:0}
+#left{left:0;top:39px}
+#right{right:0;top:39px}
+
+.modalbg{
+    position:absolute;
+    inset:0;
+    background:rgba(0,0,0,.65);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:20;
+    padding:15px;
+}
+.modal{
+    width:100%;
+    max-width:430px;
+    max-height:80vh;
+    overflow:auto;
+    background:white;
+    padding:20px;
+    border-radius:15px;
+    color:#333;
+}
+.modalhead{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+.close{
+    background:#e44b4b;
+    color:white;
+    box-shadow:none;
+}
+.item{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:12px;
+    background:#eee;
+    border-radius:10px;
+    margin:9px 0;
+}
+.item button{
+    background:#37a94b;
+    color:white;
+    box-shadow:none;
+}
+#selected{
+    color:#287d35;
+    font-weight:bold;
 }
 
-.money {
-    background: #174d29;
-    padding: 11px 18px;
-    border-radius: 12px;
-    font-weight: bold;
-}
-
-.game {
-    max-width: 1100px;
-    margin: auto;
-    padding: 20px;
-}
-
-.info {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.panel {
-    background: #ffffff;
-    color: #333;
-    border-radius: 15px;
-    padding: 15px;
-    box-shadow: 0 5px 0 rgba(0,0,0,.15);
-}
-
-.garden {
-    background: #58a83e;
-    border: 8px solid #347d32;
-    border-radius: 18px;
-    padding: 18px;
-    margin-top: 20px;
-    min-height: 390px;
-}
-
-.garden-title {
-    font-size: 22px;
-    font-weight: 900;
-    margin-bottom: 15px;
-    text-shadow: 2px 2px #347d32;
-}
-
-.plots {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    max-width: 600px;
-    margin: auto;
-}
-
-.plot {
-    aspect-ratio: 1;
-    background: #8c5835;
-    border: 5px solid #684024;
-    border-radius: 12px;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    cursor: pointer;
-    font-size: 16px;
-    font-weight: bold;
-    transition: .15s;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-}
-
-.plot:hover {
-    filter: brightness(1.15);
-    transform: scale(1.03);
-}
-
-.plant {
-    font-size: clamp(30px, 7vw, 55px);
-}
-
-.plot small {
-    font-size: 11px;
-    margin-top: 5px;
-}
-
-.progress {
-    width: 75%;
-    height: 7px;
-    background: #333;
-    border-radius: 10px;
-    margin-top: 8px;
-    overflow: hidden;
-}
-
-.progress div {
-    height: 100%;
-    background: #83ef51;
-}
-
-.controls {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.action {
-    background: white;
-    color: #333;
-    border: none;
-    border-radius: 12px;
-    padding: 15px 8px;
-    font-size: 15px;
-    font-weight: 900;
-    cursor: pointer;
-    box-shadow: 0 4px 0 #bbb;
-}
-
-.action:hover {
-    background: #e9ffe2;
-}
-
-.action:active {
-    transform: translateY(3px);
-    box-shadow: none;
-}
-
-.section {
-    margin-top: 20px;
-}
-
-.section h2 {
-    margin: 0 0 12px;
-    color: white;
-}
-
-.shop-items {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 10px;
-}
-
-.seed {
-    text-align: center;
-    background: #f3f3f3;
-    color: #333;
-    border-radius: 12px;
-    padding: 12px 5px;
-}
-
-.seed .emoji {
-    font-size: 35px;
-}
-
-.seed button {
-    margin-top: 8px;
-    background: #36a83d;
-    border: none;
-    color: white;
-    padding: 9px;
-    width: 100%;
-    border-radius: 8px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.seed button:hover {
-    background: #25812b;
-}
-
-.inventory {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-}
-
-.item {
-    background: #f0f0f0;
-    color: #333;
-    padding: 12px;
-    border-radius: 10px;
-    font-weight: bold;
-    min-width: 110px;
-    text-align: center;
-}
-
-.notice {
-    position: fixed;
-    top: 80px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #222;
-    padding: 13px 22px;
-    border-radius: 10px;
-    z-index: 20;
-    display: none;
-    font-weight: bold;
-    text-align: center;
-}
-
-.modal-bg {
-    position: fixed;
-    inset: 0;
-    background: rgba(0,0,0,.65);
-    display: none;
-    justify-content: center;
-    align-items: center;
-    z-index: 30;
-    padding: 15px;
-}
-
-.modal {
-    background: white;
-    color: #333;
-    width: 100%;
-    max-width: 450px;
-    border-radius: 16px;
-    padding: 20px;
-    max-height: 85vh;
-    overflow-y: auto;
-}
-
-.modal-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-}
-
-.close {
-    border: none;
-    background: #e34c4c;
-    color: white;
-    border-radius: 8px;
-    padding: 9px 13px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-@media(max-width:600px) {
-    .game {
-        padding: 12px;
+@media(max-width:700px){
+    #mobileControls{display:block}
+    #help{
+        top:65px;
+        font-size:10px;
+        left:auto;
+        right:10px;
+        transform:none;
+        max-width:150px;
     }
-
-    .topbar {
-        padding: 0 12px;
-    }
-
-    .logo {
-        font-size: 18px;
-    }
-
-    .garden {
-        padding: 10px;
-        min-height: 300px;
-    }
-
-    .plots {
-        gap: 7px;
-    }
-
-    .plot {
-        border-width: 3px;
-    }
-
-    .controls {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .shop-items {
-        grid-template-columns: repeat(2, 1fr);
-    }
+    #logo{font-size:11px;padding:12px}
+    #money{font-size:12px;padding:12px}
+    #menu{top:75px}
+    #menu button{font-size:11px;padding:10px;min-width:105px}
 }
 </style>
 </head>
 
 <body>
 
-<div class="topbar">
-    <div class="logo">🌱 GROW A GARDEN</div>
-    <div class="money">🪙 <span id="coins">100</span></div>
+<div id="topbar">
+    <div id="logo">🌱 GROW A GARDEN</div>
+    <div id="money">🪙 <span id="coins">100</span></div>
 </div>
 
-<div class="game">
-
-    <div class="info">
-        <div class="panel">
-            <b>🌻 MY GARDEN</b>
-            <div style="font-size:12px;margin-top:5px">
-                Plant seeds and grow your garden!
-            </div>
-        </div>
-
-        <div class="panel">
-            🌱 Selected: <b id="selected">Carrot Seed</b>
-        </div>
-    </div>
-
-    <div class="garden">
-        <div class="garden-title">🌳 YOUR GARDEN</div>
-        <div class="plots" id="plots"></div>
-    </div>
-
-    <div class="controls">
-        <button class="action" onclick="openModal('seedModal')">🌱 SEED SHOP</button>
-        <button class="action" onclick="openModal('sellModal')">💰 SELL ITEMS</button>
-        <button class="action" onclick="openModal('inventoryModal')">🎒 INVENTORY</button>
-        <button class="action" onclick="saveGame()">💾 SAVE GAME</button>
-    </div>
-
-    <div class="section">
-        <h2>🎒 INVENTORY</h2>
-        <div class="panel inventory" id="inventory"></div>
-    </div>
-
-    <div class="section">
-        <h2>🌱 SEED SHOP</h2>
-        <div class="panel shop-items" id="shop"></div>
-    </div>
-
+<div id="help">
+    WASD / ARROWS TO MOVE<br>
+    E TO INTERACT
 </div>
 
-<div class="notice" id="notice"></div>
+<div id="menu">
+    <button onclick="openModal('seedModal')">🌱 SEED SHOP</button>
+    <button onclick="openModal('inventoryModal')">🎒 INVENTORY</button>
+    <button onclick="openModal('sellModal')">💰 SELL ITEMS</button>
+</div>
 
-<!-- SEED SHOP MODAL -->
-<div class="modal-bg" id="seedModal">
+<div id="message"></div>
+
+<button id="interaction" onclick="interact()">INTERACT</button>
+
+<div id="mobileControls">
+    <button class="move" id="up">▲</button>
+    <button class="move" id="down">▼</button>
+    <button class="move" id="left">◀</button>
+    <button class="move" id="right">▶</button>
+</div>
+
+<!-- SEED SHOP -->
+<div class="modalbg" id="seedModal">
     <div class="modal">
-        <div class="modal-header">
+        <div class="modalhead">
             <h2>🌱 SEED SHOP</h2>
             <button class="close" onclick="closeModal('seedModal')">X</button>
         </div>
-        <div class="shop-items" id="modalShop"></div>
+        <div id="seedList"></div>
     </div>
 </div>
 
-<!-- SELL MODAL -->
-<div class="modal-bg" id="sellModal">
+<!-- INVENTORY -->
+<div class="modalbg" id="inventoryModal">
     <div class="modal">
-        <div class="modal-header">
+        <div class="modalhead">
+            <h2>🎒 INVENTORY</h2>
+            <button class="close" onclick="closeModal('inventoryModal')">X</button>
+        </div>
+        <div id="inventoryList"></div>
+    </div>
+</div>
+
+<!-- SELL -->
+<div class="modalbg" id="sellModal">
+    <div class="modal">
+        <div class="modalhead">
             <h2>💰 SELL ITEMS</h2>
             <button class="close" onclick="closeModal('sellModal')">X</button>
         </div>
-        <p>Sell all your harvested fruits and vegetables.</p>
-        <div id="sellInfo"></div>
-        <button class="action" style="width:100%;margin-top:15px"
+        <p id="sellInfo"></p>
+        <button style="width:100%;background:#37a94b;color:white"
         onclick="sellAll()">SELL ALL</button>
     </div>
 </div>
 
-<!-- INVENTORY MODAL -->
-<div class="modal-bg" id="inventoryModal">
-    <div class="modal">
-        <div class="modal-header">
-            <h2>🎒 INVENTORY</h2>
-            <button class="close" onclick="closeModal('inventoryModal')">X</button>
-        </div>
-        <div class="inventory" id="modalInventory"></div>
-    </div>
-</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 
 <script>
-const seeds = {
-    Carrot: {
-        price: 10,
-        grow: 10,
-        reward: 20,
-        emoji: "🥕",
-        plant: "🌱"
-    },
-    Strawberry: {
-        price: 50,
-        grow: 20,
-        reward: 85,
-        emoji: "🍓",
-        plant: "🌿"
-    },
-    Blueberry: {
-        price: 100,
-        grow: 30,
-        reward: 160,
-        emoji: "🫐",
-        plant: "🫐"
+if(!window.THREE){
+    document.body.innerHTML="THREE.JS COULD NOT LOAD. CHECK YOUR INTERNET CONNECTION.";
+    throw new Error("Three.js failed to load");
+}
+
+// GAME DATA
+
+const seeds={
+    Carrot:{price:10,grow:15,value:20,emoji:"🥕",color:0xff8c24},
+    Strawberry:{price:50,grow:25,value:85,emoji:"🍓",color:0xe83242},
+    Blueberry:{price:100,grow:35,value:160,emoji:"🫐",color:0x4444bb}
+};
+
+let coins=100;
+let selected="Carrot";
+let inventory={Carrot:2,Strawberry:0,Blueberry:0};
+let produce={Carrot:0,Strawberry:0,Blueberry:0};
+let plots=[];
+
+// THREE.JS
+
+const scene=new THREE.Scene();
+scene.background=new THREE.Color(0x87ceeb);
+scene.fog=new THREE.Fog(0x87ceeb,35,90);
+
+const camera=new THREE.PerspectiveCamera(
+    65,window.innerWidth/window.innerHeight,0.1,200
+);
+
+const renderer=new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth,window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+renderer.shadowMap.enabled=true;
+renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff,0x668044,1.5));
+
+const sunlight=new THREE.DirectionalLight(0xffffff,1.5);
+sunlight.position.set(15,25,10);
+sunlight.castShadow=true;
+sunlight.shadow.mapSize.set(1024,1024);
+scene.add(sunlight);
+
+// MATERIALS
+
+function material(color){
+    return new THREE.MeshStandardMaterial({color});
+}
+
+const grassMat=material(0x65b942);
+const dirtMat=material(0x80502f);
+const darkDirt=material(0x59371f);
+
+// GROUND
+
+const ground=new THREE.Mesh(
+    new THREE.PlaneGeometry(100,100),
+    grassMat
+);
+ground.rotation.x=-Math.PI/2;
+ground.receiveShadow=true;
+scene.add(ground);
+
+// PATH
+
+const path=new THREE.Mesh(
+    new THREE.PlaneGeometry(8,40),
+    material(0xc6a16b)
+);
+path.rotation.x=-Math.PI/2;
+path.position.set(0,0.015,8);
+scene.add(path);
+
+// CHARACTER
+
+const player=new THREE.Group();
+scene.add(player);
+
+const body=new THREE.Mesh(
+    new THREE.BoxGeometry(0.9,1.1,0.55),
+    material(0x287bd4)
+);
+body.position.y=1.05;
+body.castShadow=true;
+player.add(body);
+
+const head=new THREE.Mesh(
+    new THREE.BoxGeometry(0.7,0.7,0.7),
+    material(0xf1c18b)
+);
+head.position.y=1.95;
+head.castShadow=true;
+player.add(head);
+
+const hair=new THREE.Mesh(
+    new THREE.BoxGeometry(0.72,0.2,0.72),
+    material(0x543522)
+);
+hair.position.y=2.35;
+player.add(hair);
+
+const legs=[];
+
+for(let i=0;i<2;i++){
+    const leg=new THREE.Mesh(
+        new THREE.BoxGeometry(0.35,0.75,0.4),
+        material(0x303c70)
+    );
+    leg.position.set(i===0?-0.23:0.23,0.4,0);
+    leg.castShadow=true;
+    player.add(leg);
+    legs.push(leg);
+}
+
+const arms=[];
+
+for(let i=0;i<2;i++){
+    const arm=new THREE.Mesh(
+        new THREE.BoxGeometry(0.28,0.8,0.3),
+        material(0xf1c18b)
+    );
+    arm.position.set(i===0?-0.62:0.62,1.1,0);
+    player.add(arm);
+    arms.push(arm);
+}
+
+player.position.set(0,0,8);
+
+// GARDEN PLOTS
+
+function makeBox(w,h,d,color,x,y,z){
+    const mesh=new THREE.Mesh(
+        new THREE.BoxGeometry(w,h,d),
+        material(color)
+    );
+    mesh.position.set(x,y,z);
+    mesh.castShadow=true;
+    mesh.receiveShadow=true;
+    scene.add(mesh);
+    return mesh;
+}
+
+const plotGroup=new THREE.Group();
+scene.add(plotGroup);
+
+for(let i=0;i<9;i++){
+    const col=i%3;
+    const row=Math.floor(i/3);
+
+    const x=(col-1)*3;
+    const z=-2-row*3;
+
+    const dirt=new THREE.Mesh(
+        new THREE.BoxGeometry(2.5,0.25,2.5),
+        dirtMat
+    );
+
+    dirt.position.set(x,0.14,z);
+    dirt.receiveShadow=true;
+    dirt.castShadow=true;
+    plotGroup.add(dirt);
+
+    const border=makeBox(2.7,0.18,0.15,0x57371e,x,0.24,z-1.3);
+    plotGroup.add(border);
+
+    makeBox(2.7,0.18,0.15,0x57371e,x,0.24,z+1.3);
+    makeBox(0.15,0.18,2.5,0x57371e,x-1.3,0.24,z);
+    makeBox(0.15,0.18,2.5,0x57371e,x+1.3,0.24,z);
+
+    plots.push({
+        x:x,
+        z:z,
+        planted:null,
+        plantGroup:null
+    });
+}
+
+// TREES
+
+function makeTree(x,z){
+    const trunk=new THREE.Mesh(
+        new THREE.CylinderGeometry(.25,.35,2,8),
+        material(0x75451f)
+    );
+    trunk.position.set(x,1,z);
+    trunk.castShadow=true;
+    scene.add(trunk);
+
+    const leaves=new THREE.Mesh(
+        new THREE.SphereGeometry(1.5,8,8),
+        material(0x268b32)
+    );
+    leaves.position.set(x,2.8,z);
+    leaves.castShadow=true;
+    scene.add(leaves);
+}
+
+for(let i=0;i<20;i++){
+    const x=(Math.random()-.5)*45;
+    const z=(Math.random()-.5)*45;
+
+    if(Math.abs(x)<8 && z<5 && z>-17)continue;
+
+    makeTree(x,z);
+}
+
+// SHOP BUILDING
+
+const shop= new THREE.Group();
+scene.add(shop);
+
+const building=new THREE.Mesh(
+    new THREE.BoxGeometry(5,4,3),
+    material(0xe8c66c)
+);
+building.position.y=2;
+building.castShadow=true;
+shop.add(building);
+
+const roof=new THREE.Mesh(
+    new THREE.ConeGeometry(3.8,2.2,4),
+    material(0x9a3d30)
+);
+roof.position.y=5;
+roof.rotation.y=Math.PI/4;
+shop.add(roof);
+
+shop.position.set(-11,0,-7);
+
+const sign=makeBox(3,.8,.15,0x267b35,-11,4,-5.4);
+
+// PLANT OBJECTS
+
+function createPlant(plot,name,progress){
+    if(plot.plantGroup){
+        scene.remove(plot.plantGroup);
     }
-};
 
-let coins = 100;
-let selected = "Carrot";
-let inventory = {
-    Carrot: 1,
-    Strawberry: 0,
-    Blueberry: 0
-};
+    const group=new THREE.Group();
+    const data=seeds[name];
 
-let produce = {
-    Carrot: 0,
-    Strawberry: 0,
-    Blueberry: 0
-};
+    const stem=new THREE.Mesh(
+        new THREE.CylinderGeometry(.06,.1,.8+progress*.8,7),
+        material(0x278d30)
+    );
+    stem.position.y=.5+progress*.3;
+    group.add(stem);
 
-let plots = Array(9).fill(null);
+    for(let i=0;i<3;i++){
+        const leaf=new THREE.Mesh(
+            new THREE.SphereGeometry(.22,7,7),
+            material(0x40ad3c)
+        );
+        leaf.scale.set(1.4,.5,.7);
+        leaf.position.set(
+            Math.sin(i*2.1)*.35,
+            .7+progress*.4,
+            Math.cos(i*2.1)*.35
+        );
+        group.add(leaf);
+    }
 
-function notify(message) {
-    const n = document.getElementById("notice");
-    n.textContent = message;
-    n.style.display = "block";
+    if(progress>=1){
+        const fruit=new THREE.Mesh(
+            new THREE.SphereGeometry(.3,12,12),
+            material(data.color)
+        );
+        fruit.position.y=1.2;
+        group.add(fruit);
+    }
 
-    clearTimeout(window.noticeTimer);
-    window.noticeTimer = setTimeout(() => {
-        n.style.display = "none";
-    }, 2000);
+    group.position.set(plot.x,.25,plot.z);
+    scene.add(group);
+    plot.plantGroup=group;
 }
 
-function openModal(id) {
-    document.getElementById(id).style.display = "flex";
-    renderAll();
+// PLANTING AND HARVEST
+
+function nearestPlot(){
+    let best=null;
+    let distance=999;
+
+    plots.forEach((p,i)=>{
+        const d=Math.hypot(
+            player.position.x-p.x,
+            player.position.z-p.z
+        );
+
+        if(d<distance){
+            distance=d;
+            best=i;
+        }
+    });
+
+    return {index:plots.indexOf(best),distance};
 }
 
-function closeModal(id) {
-    document.getElementById(id).style.display = "none";
-}
+function interact(){
+    const nearest=nearestPlot();
 
-function buySeed(name) {
-    const seed = seeds[name];
-
-    if (coins < seed.price) {
-        notify("NOT ENOUGH COINS!");
+    if(nearest.distance>3.3){
+        notify("GET CLOSER TO A GARDEN PLOT!");
         return;
     }
 
-    coins -= seed.price;
-    inventory[name]++;
-    selected = name;
+    const plot=plots[nearest.index];
 
-    notify("BOUGHT " + name.toUpperCase() + " SEED!");
-
-    renderAll();
-    saveGame();
-}
-
-function selectSeed(name) {
-    if (inventory[name] <= 0) {
-        notify("YOU DON'T HAVE THIS SEED!");
-        return;
-    }
-
-    selected = name;
-    notify(name.toUpperCase() + " SELECTED!");
-    renderAll();
-}
-
-function clickPlot(index) {
-    let plot = plots[index];
-
-    if (!plot) {
-        if (inventory[selected] <= 0) {
-            notify("NO SEEDS! BUY SOME SEEDS FIRST.");
+    if(!plot.planted){
+        if(inventory[selected]<=0){
+            notify("YOU DON'T HAVE THIS SEED!");
             return;
         }
 
         inventory[selected]--;
 
-        plots[index] = {
-            name: selected,
-            planted: Date.now()
+        plot.planted={
+            name:selected,
+            time:Date.now()
         };
 
-        notify(selected.toUpperCase() + " PLANTED!");
-        renderAll();
-        saveGame();
-        return;
-    }
+        createPlant(plot,selected,0);
+        notify(selected.toUpperCase()+" PLANTED!");
+    }else{
+        const data=seeds[plot.planted.name];
+        const elapsed=(Date.now()-plot.planted.time)/1000;
 
-    const seed = seeds[plot.name];
-    const elapsed = (Date.now() - plot.planted) / 1000;
-
-    if (elapsed >= seed.grow) {
-        produce[plot.name]++;
-        plots[index] = null;
-
-        notify("HARVESTED " + plot.name.toUpperCase() + "!");
-        renderAll();
-        saveGame();
-    } else {
-        const remaining = Math.ceil(seed.grow - elapsed);
-        notify("NOT READY! " + remaining + " SECONDS LEFT.");
-    }
-}
-
-function renderPlots() {
-    const container = document.getElementById("plots");
-    container.innerHTML = "";
-
-    plots.forEach((plot, index) => {
-        const div = document.createElement("div");
-        div.className = "plot";
-
-        if (!plot) {
-            div.innerHTML = `
-                <div style="font-size:35px">＋</div>
-                <small>EMPTY PLOT</small>
-            `;
-        } else {
-            const seed = seeds[plot.name];
-            const elapsed = (Date.now() - plot.planted) / 1000;
-            const progress = Math.min(100, elapsed / seed.grow * 100);
-            const ready = progress >= 100;
-
-            div.innerHTML = `
-                <div class="plant">${ready ? seed.emoji : seed.plant}</div>
-                <div>${ready ? "READY!" : plot.name}</div>
-                <div class="progress">
-                    <div style="width:${progress}%"></div>
-                </div>
-                <small>${ready ? "CLICK TO HARVEST" :
-                    Math.ceil(seed.grow - elapsed) + "s LEFT"}</small>
-            `;
+        if(elapsed<data.grow){
+            notify("NOT READY! "+Math.ceil(data.grow-elapsed)+" SECONDS LEFT");
+            return;
         }
 
-        div.onclick = () => clickPlot(index);
-        container.appendChild(div);
-    });
-}
+        produce[plot.planted.name]++;
+        plot.planted=null;
 
-function renderShop() {
-    const containers = [
-        document.getElementById("shop"),
-        document.getElementById("modalShop")
-    ];
+        if(plot.plantGroup){
+            scene.remove(plot.plantGroup);
+            plot.plantGroup=null;
+        }
 
-    containers.forEach(container => {
-        container.innerHTML = "";
-
-        Object.keys(seeds).forEach(name => {
-            const seed = seeds[name];
-
-            const div = document.createElement("div");
-            div.className = "seed";
-
-            div.innerHTML = `
-                <div class="emoji">${seed.emoji}</div>
-                <b>${name} Seed</b>
-                <p>🪙 ${seed.price}</p>
-                <button>BUY</button>
-            `;
-
-            div.querySelector("button").onclick = () => buySeed(name);
-            container.appendChild(div);
-        });
-    });
-}
-
-function renderInventory() {
-    const containers = [
-        document.getElementById("inventory"),
-        document.getElementById("modalInventory")
-    ];
-
-    containers.forEach(container => {
-        container.innerHTML = "";
-
-        Object.keys(seeds).forEach(name => {
-            const div = document.createElement("div");
-            div.className = "item";
-
-            div.innerHTML = `
-                ${seeds[name].emoji}<br>
-                ${name}<br>
-                Seeds: ${inventory[name]}<br>
-                Harvest: ${produce[name]}
-                <br>
-                <button style="margin-top:7px;cursor:pointer"
-                ${inventory[name] <= 0 ? "disabled" : ""}
-                >SELECT</button>
-            `;
-
-            div.querySelector("button").onclick = () => selectSeed(name);
-            container.appendChild(div);
-        });
-    });
-}
-
-function sellAll() {
-    let earned = 0;
-
-    Object.keys(produce).forEach(name => {
-        earned += produce[name] * seeds[name].reward;
-        produce[name] = 0;
-    });
-
-    if (earned === 0) {
-        notify("NOTHING TO SELL!");
-        return;
+        notify("HARVESTED!");
     }
 
-    coins += earned;
-
-    notify("SOLD EVERYTHING! +" + earned + " COINS");
     renderAll();
     saveGame();
 }
 
-function renderAll() {
-    document.getElementById("coins").textContent = coins;
-    document.getElementById("selected").textContent = selected + " Seed";
+function notify(msg){
+    const el=document.getElementById("message");
+    el.textContent=msg;
+    el.style.display="block";
 
-    renderPlots();
-    renderShop();
-    renderInventory();
+    clearTimeout(window.msgTimer);
+    window.msgTimer=setTimeout(()=>{
+        el.style.display="none";
+    },2000);
+}
 
-    let total = 0;
+// CAMERA
 
-    Object.keys(produce).forEach(name => {
-        total += produce[name] * seeds[name].reward;
+let cameraAngle=0;
+let cameraDistance=8;
+
+function updateCamera(){
+    camera.position.set(
+        player.position.x+Math.sin(cameraAngle)*cameraDistance,
+        player.position.y+6,
+        player.position.z+Math.cos(cameraAngle)*cameraDistance
+    );
+
+    camera.lookAt(
+        player.position.x,
+        player.position.y+1,
+        player.position.z
+    );
+}
+
+let dragging=false;
+let lastX=0;
+
+renderer.domElement.addEventListener("pointerdown",e=>{
+    dragging=true;
+    lastX=e.clientX;
+});
+
+window.addEventListener("pointerup",()=>{
+    dragging=false;
+});
+
+window.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+
+    cameraAngle-=(e.clientX-lastX)*.006;
+    lastX=e.clientX;
+});
+
+// MOVEMENT
+
+const keys={};
+let moving=false;
+
+window.addEventListener("keydown",e=>{
+    keys[e.key.toLowerCase()]=true;
+
+    if(e.key.toLowerCase()==="e")interact();
+});
+
+window.addEventListener("keyup",e=>{
+    keys[e.key.toLowerCase()]=false;
+});
+
+function bindButton(id,key){
+    const button=document.getElementById(id);
+
+    button.addEventListener("pointerdown",e=>{
+        e.preventDefault();
+        keys[key]=true;
+        button.setPointerCapture(e.pointerId);
     });
 
-    document.getElementById("sellInfo").innerHTML =
-        "<b>Items value: 🪙 " + total + "</b>";
+    button.addEventListener("pointerup",()=>{
+        keys[key]=false;
+    });
+
+    button.addEventListener("pointercancel",()=>{
+        keys[key]=false;
+    });
+
+    button.addEventListener("lostpointercapture",()=>{
+        keys[key]=false;
+    });
 }
 
-function saveGame() {
-    const data = {
-        coins,
-        selected,
-        inventory,
-        produce,
-        plots
-    };
+bindButton("up","w");
+bindButton("down","s");
+bindButton("left","a");
+bindButton("right","d");
 
-    localStorage.setItem("growGardenSave", JSON.stringify(data));
-    notify("GAME SAVED!");
+function movePlayer(){
+    let forward=0;
+    let sideways=0;
+
+    if(keys["w"]||keys["arrowup"])forward=1;
+    if(keys["s"]||keys["arrowdown"])forward=-1;
+    if(keys["a"]||keys["arrowleft"])sideways=-1;
+    if(keys["d"]||keys["arrowright"])sideways=1;
+
+    moving=forward!==0||sideways!==0;
+
+    if(!moving)return;
+
+    const speed=.12;
+
+    const dx=(
+        Math.sin(cameraAngle)*forward+
+        Math.cos(cameraAngle)*sideways
+    );
+
+    const dz=(
+        Math.cos(cameraAngle)*forward-
+        Math.sin(cameraAngle)*sideways
+    );
+
+    player.position.x+=dx*speed;
+    player.position.z+=dz*speed;
+
+    player.rotation.y=Math.atan2(dx,dz);
+
+    const t=Date.now()*.012;
+
+    legs[0].rotation.x=Math.sin(t)*.6;
+    legs[1].rotation.x=-Math.sin(t)*.6;
+    arms[0].rotation.x=-Math.sin(t)*.5;
+    arms[1].rotation.x=Math.sin(t)*.5;
 }
 
-function loadGame() {
-    const saved = localStorage.getItem("growGardenSave");
+// SHOP AND INVENTORY
 
-    if (!saved) return;
+function openModal(id){
+    document.getElementById(id).style.display="flex";
+    renderAll();
+}
 
-    try {
-        const data = JSON.parse(saved);
+function closeModal(id){
+    document.getElementById(id).style.display="none";
+}
 
-        coins = data.coins ?? 100;
-        selected = data.selected ?? "Carrot";
-        inventory = data.inventory ?? inventory;
-        produce = data.produce ?? produce;
-        plots = data.plots ?? plots;
-    } catch (error) {
-        console.log("Save file could not be loaded.");
+function buySeed(name){
+    const data=seeds[name];
+
+    if(coins<data.price){
+        notify("NOT ENOUGH COINS!");
+        return;
     }
+
+    coins-=data.price;
+    inventory[name]++;
+    selected=name;
+
+    notify("BOUGHT "+name.toUpperCase()+" SEED!");
+    renderAll();
+    saveGame();
+}
+
+function selectSeed(name){
+    if(inventory[name]<=0){
+        notify("NO SEEDS!");
+        return;
+    }
+
+    selected=name;
+    notify(name.toUpperCase()+" SELECTED!");
+    renderAll();
+}
+
+function sellAll(){
+    let earned=0;
+
+    Object.keys(produce).forEach(name=>{
+        earned+=produce[name]*seeds[name].value;
+        produce[name]=0;
+    });
+
+    if(earned===0){
+        notify("NOTHING TO SELL!");
+        return;
+    }
+
+    coins+=earned;
+    notify("SOLD ITEMS! +"+earned+" COINS");
+
+    renderAll();
+    saveGame();
+}
+
+function renderAll(){
+    document.getElementById("coins").textContent=coins;
+
+    let seedHTML="";
+    let inventoryHTML="";
+
+    Object.keys(seeds).forEach(name=>{
+        const data=seeds[name];
+
+        seedHTML+=`
+        <div class="item">
+            <div>${data.emoji} <b>${name}</b><br>
+            🪙 ${data.price}</div>
+            <button onclick="buySeed('${name}')">BUY</button>
+        </div>`;
+
+        inventoryHTML+=`
+        <div class="item">
+            <div>${data.emoji} ${name}<br>
+            Seeds: ${inventory[name]}<br>
+            Harvest: ${produce[name]}</div>
+            <button onclick="selectSeed('${name}')">
+            ${selected===name?"SELECTED":"SELECT"}
+            </button>
+        </div>`;
+    });
+
+    document.getElementById("seedList").innerHTML=seedHTML;
+    document.getElementById("inventoryList").innerHTML=inventoryHTML;
+
+    let total=0;
+    Object.keys(produce).forEach(n=>{
+        total+=produce[n]*seeds[n].value;
+    });
+
+    document.getElementById("sellInfo").textContent=
+        "Your items are worth: "+total+" coins.";
+}
+
+// SAVE SYSTEM
+
+function saveGame(){
+    localStorage.setItem("growGarden3D",JSON.stringify({
+        coins,selected,inventory,produce,
+        plots:plots.map(p=>p.planted)
+    }));
+}
+
+function loadGame(){
+    const saved=localStorage.getItem("growGarden3D");
+    if(!saved)return;
+
+    try{
+        const d=JSON.parse(saved);
+
+        coins=d.coins??100;
+        selected=d.selected??"Carrot";
+        inventory=d.inventory??inventory;
+        produce=d.produce??produce;
+
+        if(d.plots){
+            d.plots.forEach((plant,i)=>{
+                if(plots[i]&&plant){
+                    plots[i].planted=plant;
+                    createPlant(
+                        plots[i],
+                        plant.name,
+                        Math.min(1,(Date.now()-plant.time)/1000/seeds[plant.name].grow)
+                    );
+                }
+            });
+        }
+    }catch(e){
+        console.log("Save could not load");
+    }
+}
+
+// UPDATE PLANTS
+
+function updatePlants(){
+    plots.forEach(plot=>{
+        if(!plot.planted)return;
+
+        const data=seeds[plot.planted.name];
+        const progress=Math.min(
+            1,
+            (Date.now()-plot.planted.time)/1000/data.grow
+        );
+
+        if(!plot.plantGroup || plot.lastStage!==Math.floor(progress*4)){
+            createPlant(plot,plot.planted.name,progress);
+            plot.lastStage=Math.floor(progress*4);
+        }
+    });
+}
+
+// RESIZE
+
+window.addEventListener("resize",()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+});
+
+// GAME LOOP
+
+function animate(){
+    requestAnimationFrame(animate);
+
+    movePlayer();
+    updatePlants();
+    updateCamera();
+
+    renderer.render(scene,camera);
 }
 
 loadGame();
 renderAll();
+animate();
 
-setInterval(() => {
-    renderPlots();
-}, 500);
 </script>
-
 </body>
 </html>
