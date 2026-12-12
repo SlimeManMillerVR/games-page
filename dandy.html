@@ -1,0 +1,553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dandy's World - Lobby</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    overflow: hidden;
+    background: #17151c;
+    color: white;
+    touch-action: none;
+}
+
+canvas {
+    display: block;
+}
+
+#ui {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+}
+
+.top-title {
+    position: absolute;
+    top: 18px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    text-shadow: 3px 3px #35243d;
+}
+
+.panel {
+    position: absolute;
+    background: rgba(35, 28, 43, .92);
+    border: 3px solid #f3d9a5;
+    border-radius: 14px;
+    padding: 12px 18px;
+    text-align: center;
+    box-shadow: 0 5px 0 #17121d;
+}
+
+#coming {
+    display: none;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #27202e;
+    border: 4px solid #f4d9a3;
+    border-radius: 18px;
+    padding: 25px 35px;
+    text-align: center;
+    min-width: 220px;
+    box-shadow: 0 8px 0 #120f17;
+}
+
+#coming h2 {
+    font-size: 23px;
+    margin-bottom: 10px;
+}
+
+#coming p {
+    color: #e9ce9a;
+    font-weight: bold;
+}
+
+#close {
+    position: absolute;
+    right: -12px;
+    top: -15px;
+    background: #e65b64;
+    border: 2px solid white;
+    color: white;
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    font-weight: bold;
+    font-size: 19px;
+    pointer-events: auto;
+}
+
+#buttons {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 9px;
+    pointer-events: auto;
+}
+
+.ui-button {
+    border: 3px solid white;
+    background: #e9bd69;
+    color: #33253b;
+    border-radius: 10px;
+    padding: 12px 17px;
+    font-weight: 900;
+    font-size: 13px;
+    box-shadow: 0 4px 0 #8b673e;
+}
+
+.ui-button:active {
+    transform: translateY(3px);
+    box-shadow: none;
+}
+
+#controls {
+    position: absolute;
+    bottom: 25px;
+    left: 20px;
+    display: grid;
+    grid-template-columns: 48px 48px 48px;
+    grid-template-rows: 48px 48px;
+    gap: 5px;
+    pointer-events: auto;
+}
+
+.move {
+    background: rgba(255,255,255,.25);
+    border: 2px solid white;
+    color: white;
+    border-radius: 10px;
+    font-size: 21px;
+    font-weight: bold;
+    touch-action: none;
+    user-select: none;
+}
+
+#up { grid-column: 2; }
+#left { grid-column: 1; grid-row: 2; }
+#down { grid-column: 2; grid-row: 2; }
+#right { grid-column: 3; grid-row: 2; }
+
+#look {
+    position: absolute;
+    right: 20px;
+    bottom: 25px;
+    width: 125px;
+    height: 125px;
+    border-radius: 50%;
+    border: 2px dashed rgba(255,255,255,.7);
+    background: rgba(255,255,255,.08);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 12px;
+    pointer-events: auto;
+    user-select: none;
+}
+
+#hint {
+    position: absolute;
+    bottom: 165px;
+    left: 20px;
+    font-size: 11px;
+    color: white;
+    text-shadow: 1px 1px black;
+}
+
+#interaction {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, 65px);
+    font-size: 12px;
+    font-weight: bold;
+    background: rgba(20,20,20,.7);
+    padding: 7px 12px;
+    border-radius: 8px;
+}
+
+@media (min-width: 700px) {
+    #buttons {
+        left: auto;
+        right: 20px;
+        transform: none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="ui">
+
+    <div class="top-title">DANDY'S WORLD</div>
+
+    <div id="hint">WASD / ARROWS TO MOVE</div>
+
+    <div id="interaction">EXPLORE THE LOBBY</div>
+
+    <div id="controls">
+        <button class="move" id="up">▲</button>
+        <button class="move" id="left">◀</button>
+        <button class="move" id="down">▼</button>
+        <button class="move" id="right">▶</button>
+    </div>
+
+    <div id="look">LOOK AROUND</div>
+
+    <div id="buttons">
+        <button class="ui-button" onclick="showComing('CHARACTERS')">CHARACTERS</button>
+        <button class="ui-button" onclick="showComing('SHOP')">SHOP</button>
+        <button class="ui-button" onclick="showComing('SETTINGS')">SETTINGS</button>
+    </div>
+
+    <div id="coming">
+        <button id="close" onclick="hideComing()">X</button>
+        <h2 id="comingTitle">COMING SOON</h2>
+        <p>COMING SOON!</p>
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
+<script>
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0xaaa0a0);
+scene.fog = new THREE.Fog(0xaaa0a0, 25, 75);
+
+const camera = new THREE.PerspectiveCamera(
+    70,
+    window.innerWidth / window.innerHeight,
+    0.1,
+    150
+);
+
+const renderer = new THREE.WebGLRenderer({antialias:true});
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.shadowMap.enabled = true;
+document.body.appendChild(renderer.domElement);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x776477, 2));
+
+const light = new THREE.DirectionalLight(0xffffff, 2);
+light.position.set(10, 20, 10);
+light.castShadow = true;
+scene.add(light);
+
+function box(w,h,d,color,x,y,z) {
+    const mesh = new THREE.Mesh(
+        new THREE.BoxGeometry(w,h,d),
+        new THREE.MeshStandardMaterial({color})
+    );
+    mesh.position.set(x,y,z);
+    mesh.castShadow = true;
+    mesh.receiveShadow = true;
+    scene.add(mesh);
+    return mesh;
+}
+
+function cylinder(radius,height,color,x,y,z) {
+    const mesh = new THREE.Mesh(
+        new THREE.CylinderGeometry(radius,radius,height,32),
+        new THREE.MeshStandardMaterial({color})
+    );
+    mesh.position.set(x,y,z);
+    mesh.castShadow = true;
+    scene.add(mesh);
+    return mesh;
+}
+
+// FLOOR
+box(70,1,70,0xd8c4a4,0,-0.6,0);
+
+// Floor tiles
+for(let x=-30;x<=30;x+=5){
+    for(let z=-30;z<=30;z+=5){
+        const tile=box(4.85,.05,4.85,
+            ((x+z)%10===0)?0xe5d6bb:0xd5c1a3,
+            x,-0.05,z);
+    }
+}
+
+// WALLS
+box(70,12,1,0x806b75,0,5,-35);
+box(70,12,1,0x806b75,0,5,35);
+box(1,12,70,0x806b75,-35,5,0);
+box(1,12,70,0x806b75,35,5,0);
+
+// Decorations on walls
+for(let i=-25;i<=25;i+=10){
+    box(4,5,.5,0xd6a76f,i,5,-34.3);
+    box(.4,6,.6,0x4e394d,i,5,-34);
+}
+
+// CENTRAL AREA
+cylinder(10,.5,0xb89b77,0,.1,0);
+cylinder(7,.4,0xe7d6b7,0,.5,0);
+
+// ELEVATOR STRUCTURES
+function elevator(x,z,color){
+    box(7,9,1,color,x,4.5,z-3);
+    box(.5,8,.5,0xf2d5a0,x-3.4,4.5,z-2.5);
+    box(.5,8,.5,0xf2d5a0,x+3.4,4.5,z-2.5);
+    box(6,1,.7,0x49384d,x,8,z-2.5);
+    box(5,6,.3,0x39303e,x,3.5,z-2.35);
+}
+
+elevator(-13,-13,0x92718b);
+elevator(13,-13,0x92718b);
+elevator(-13,13,0x92718b);
+elevator(13,13,0x92718b);
+
+// ELEVATOR LABELS
+function label(text,x,y,z){
+    const canvas=document.createElement("canvas");
+    canvas.width=512;
+    canvas.height=128;
+    const ctx=canvas.getContext("2d");
+    ctx.fillStyle="#35273c";
+    ctx.fillRect(0,0,512,128);
+    ctx.fillStyle="#fff0d0";
+    ctx.font="bold 55px Arial";
+    ctx.textAlign="center";
+    ctx.fillText(text,256,80);
+
+    const texture=new THREE.CanvasTexture(canvas);
+    const mesh=new THREE.Mesh(
+        new THREE.PlaneGeometry(5,1.25),
+        new THREE.MeshBasicMaterial({map:texture})
+    );
+    mesh.position.set(x,y,z);
+    scene.add(mesh);
+}
+
+label("COMING SOON",-13,8.5,-12.4);
+label("COMING SOON",13,8.5,-12.4);
+label("COMING SOON",-13,8.5,13.6);
+label("COMING SOON",13,8.5,13.6);
+
+// SHOP AREA
+box(12,5,8,0x80647d,0,2.5,-27);
+box(12.5,.5,8.5,0xf0c982,0,5.2,-27);
+label("SHOP",0,6,-22.8);
+label("COMING SOON",0,3,-22.8);
+
+// CHARACTER AREA
+cylinder(4,.5,0x8e6e86,-25,.2,0);
+box(6,4,1,0x82637d,-25,2,-5);
+label("CHARACTERS",-25,5,-4.4);
+label("COMING SOON",-25,2.8,-4.4);
+
+// DECORATIONS
+for(let i=0;i<12;i++){
+    const angle=i*Math.PI/6;
+    const x=Math.cos(angle)*25;
+    const z=Math.sin(angle)*25;
+
+    cylinder(1.1,.6,0xd8b18c,x,.3,z);
+    cylinder(.7,1.5,0x9d7789,x,1.2,z);
+    cylinder(.3,1,0xe8c99b,x,2.3,z);
+}
+
+// PLAYER
+const player=new THREE.Group();
+
+const body= new THREE.Mesh(
+    new THREE.BoxGeometry(1,1.5,.65),
+    new THREE.MeshStandardMaterial({color:0x777777})
+);
+body.position.y=1.1;
+body.castShadow=true;
+player.add(body);
+
+const head=new THREE.Mesh(
+    new THREE.SphereGeometry(.48,20,20),
+    new THREE.MeshStandardMaterial({color:0xc9c9c9})
+);
+head.position.y=2.15;
+player.add(head);
+
+const eyeMaterial=new THREE.MeshBasicMaterial({color:0x222222});
+for(let x of [-.17,.17]){
+    const eye=new THREE.Mesh(
+        new THREE.SphereGeometry(.055,12,12),
+        eyeMaterial
+    );
+    eye.position.set(x,2.2,.43);
+    player.add(eye);
+}
+
+scene.add(player);
+player.position.set(0,0,8);
+
+// CAMERA
+let yaw=0;
+let pitch=-.12;
+let keys={};
+let touchMove={forward:false,back:false,left:false,right:false};
+
+document.addEventListener("keydown",e=>{
+    keys[e.key.toLowerCase()]=true;
+});
+document.addEventListener("keyup",e=>{
+    keys[e.key.toLowerCase()]=false;
+});
+
+// MOBILE BUTTONS
+function bindMove(id,key){
+    const button=document.getElementById(id);
+
+    button.addEventListener("pointerdown",e=>{
+        e.preventDefault();
+        touchMove[key]=true;
+        button.setPointerCapture(e.pointerId);
+    });
+
+    function release(e){
+        touchMove[key]=false;
+    }
+
+    button.addEventListener("pointerup",release);
+    button.addEventListener("pointercancel",release);
+    button.addEventListener("lostpointercapture",release);
+}
+
+bindMove("up","forward");
+bindMove("down","back");
+bindMove("left","left");
+bindMove("right","right");
+
+// CAMERA DRAG
+let dragging=false;
+let lastX=0;
+let lastY=0;
+
+const look=document.getElementById("look");
+
+look.addEventListener("pointerdown",e=>{
+    dragging=true;
+    lastX=e.clientX;
+    lastY=e.clientY;
+    look.setPointerCapture(e.pointerId);
+});
+
+look.addEventListener("pointermove",e=>{
+    if(!dragging)return;
+
+    let dx=e.clientX-lastX;
+    let dy=e.clientY-lastY;
+
+    yaw-=dx*.008;
+    pitch-=dy*.004;
+    pitch=Math.max(-.5,Math.min(.5,pitch));
+
+    lastX=e.clientX;
+    lastY=e.clientY;
+});
+
+look.addEventListener("pointerup",()=>dragging=false);
+look.addEventListener("pointercancel",()=>dragging=false);
+
+// COMPUTER CAMERA
+renderer.domElement.addEventListener("click",()=>{
+    if(window.innerWidth>700){
+        renderer.domElement.requestPointerLock();
+    }
+});
+
+document.addEventListener("mousemove",e=>{
+    if(document.pointerLockElement===renderer.domElement){
+        yaw-=e.movementX*.002;
+        pitch-=e.movementY*.002;
+        pitch=Math.max(-.5,Math.min(.5,pitch));
+    }
+});
+
+// COMING SOON GUI
+function showComing(name){
+    document.getElementById("comingTitle").innerText=name;
+    document.getElementById("coming").style.display="block";
+}
+
+function hideComing(){
+    document.getElementById("coming").style.display="none";
+}
+
+// MOVEMENT
+function animate(){
+    requestAnimationFrame(animate);
+
+    let forward=0;
+    let side=0;
+
+    if(keys["w"]||keys["arrowup"]||touchMove.forward)forward++;
+    if(keys["s"]||keys["arrowdown"]||touchMove.back)forward--;
+    if(keys["a"]||keys["arrowleft"]||touchMove.left)side--;
+    if(keys["d"]||keys["arrowright"]||touchMove.right)side++;
+
+    const length=Math.hypot(forward,side);
+    if(length>0){
+        forward/=length;
+        side/=length;
+
+        const speed=.12;
+
+        const dx=(-Math.sin(yaw)*forward+Math.cos(yaw)*side)*speed;
+        const dz=(-Math.cos(yaw)*forward-Math.sin(yaw)*side)*speed;
+
+        const nx=player.position.x+dx;
+        const nz=player.position.z+dz;
+
+        if(Math.abs(nx)<32)player.position.x=nx;
+        if(Math.abs(nz)<32)player.position.z=nz;
+    }
+
+    player.rotation.y=yaw;
+
+    const target=new THREE.Vector3(
+        player.position.x+Math.sin(yaw)*Math.cos(pitch)*7,
+        player.position.y+3-Math.sin(pitch)*7,
+        player.position.z+Math.cos(yaw)*Math.cos(pitch)*7
+    );
+
+    camera.position.lerp(target,.15);
+    camera.lookAt(
+        player.position.x,
+        player.position.y+1.4,
+        player.position.z
+    );
+
+    renderer.render(scene,camera);
+}
+
+animate();
+
+window.addEventListener("resize",()=>{
+    camera.aspect=window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth,window.innerHeight);
+});
+</script>
+
+</body>
+</html>
