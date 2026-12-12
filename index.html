@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GAME HUB</title>
+<title>My Website</title>
 
 <style>
 * {
@@ -72,13 +72,18 @@ body {
     transition: 0.2s;
 }
 
-.menu button:hover {
+.menu button:hover:not(:disabled) {
     background: #28a745;
     transform: scale(1.06);
 }
 
-.menu button:active {
+.menu button:active:not(:disabled) {
     transform: scale(0.96);
+}
+
+.menu button:disabled {
+    cursor: default;
+    opacity: 0.8;
 }
 
 @media (max-height: 550px) {
@@ -109,19 +114,19 @@ body {
 </div>
 
 <div class="menu">
-    <button onclick="goToSite(1)">BUTTON 1</button>
-    <button onclick="goToSite(2)">BUTTON 2</button>
-    <button onclick="goToSite(3)">BUTTON 3</button>
-    <button onclick="goToSite(4)">BUTTON 4</button>
-    <button onclick="goToSite(5)">BUTTON 5</button>
-</div>
 
-<script>
-function goToSite(number) {
-    // Website links will be added later.
-}
-</script>
+    <button onclick="window.location.href='dandy.html'">
+        DANDY
+    </button>
+
+    <button disabled>COMING SOON</button>
+    <button disabled>COMING SOON</button>
+    <button disabled>COMING SOON</button>
+    <button disabled>COMING SOON</button>
+
+</div>
 
 </body>
 </html>
+
 
