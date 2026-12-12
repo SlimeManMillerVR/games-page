@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -114,7 +113,7 @@ button {
 }
 
 .resource:first-child {
-    background: linear-gradient(90deg,#67401c,#99702e);
+    background: linear-gradient(90deg,#087b27,#20c94a);
 }
 
 .resource:last-child {
@@ -123,6 +122,8 @@ button {
 
 .resource-icon {
     font-size: 35px;
+    color: #50ff75;
+    text-shadow: 2px 2px #07551c;
 }
 
 .plus {
@@ -170,7 +171,6 @@ button {
     grid-template-columns: 48px 48px 48px;
     grid-template-rows: 48px 48px 48px;
     gap: 5px;
-    pointer-events: auto;
 }
 
 .move {
@@ -230,9 +230,7 @@ button {
     border: 3px solid black;
 }
 
-/* =================================
-   PURCHASE WATER SHOP
-================================= */
+/* PURCHASE WATER */
 
 #waterShop {
     display: none;
@@ -277,7 +275,6 @@ button {
     font-size: clamp(21px,4vw,43px);
     font-weight: 1000;
     white-space: nowrap;
-    letter-spacing: 1px;
 }
 
 .shop-close {
@@ -313,6 +310,11 @@ button {
     border-radius: 10px;
     padding: 15px 10px;
     overflow: hidden;
+    cursor: pointer;
+    color: white;
+    text-align: left;
+    appearance: none;
+    -webkit-appearance: none;
 }
 
 .card-inner {
@@ -324,8 +326,6 @@ button {
     overflow: hidden;
     border: 2px solid #222;
 }
-
-/* Decorative card artwork */
 
 .card-art {
     position: absolute;
@@ -445,7 +445,7 @@ button {
     left: 7px;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 5px;
     z-index: 4;
 }
 
@@ -462,14 +462,13 @@ button {
 }
 
 .gem-amount {
-    font-size: clamp(23px,3vw,39px);
+    font-size: clamp(15px,2.2vw,25px);
     color: white;
     font-weight: 1000;
-    -webkit-text-stroke: 2px black;
+    -webkit-text-stroke: 1px black;
     text-shadow: 2px 3px black;
+    white-space: nowrap;
 }
-
-/* Card variations */
 
 .water-card:nth-child(2) .art-glow {
     background: #5d6268;
@@ -501,7 +500,7 @@ button {
     height: 50%;
 }
 
-/* MOBILE SHOP */
+/* MOBILE */
 
 @media(max-width:700px) {
 
@@ -542,11 +541,11 @@ button {
     }
 
     .gem-amount {
-        font-size: clamp(19px,5vw,28px);
+        font-size: clamp(13px,3.5vw,19px);
     }
 
     .gem-icon {
-        font-size: 25px;
+        font-size: 23px;
     }
 
     .water-drop {
@@ -628,20 +627,6 @@ button {
         font-size: 17px;
     }
 }
-
-@media(max-width:380px) {
-    .shop-window {
-        height: 70vh;
-    }
-
-    .shop-cards {
-        gap: 6px;
-    }
-
-    .water-card {
-        padding: 5px;
-    }
-}
 </style>
 </head>
 
@@ -650,8 +635,6 @@ button {
 <div id="ui">
 
     <div id="username">DANDY'S WORLD</div>
-
-    <!-- LEFT MENU -->
 
     <div class="left-menu">
 
@@ -676,10 +659,15 @@ button {
 
     <div class="resources">
 
+        <!-- GEMS -->
+
         <div class="resource">
-            <span class="resource-icon">🎁</span>
+            <button class="plus" onclick="cantPurchaseGems()">+</button>
+            <span class="resource-icon">◆</span>
             <span>0</span>
         </div>
+
+        <!-- WATER -->
 
         <div class="resource">
             <button class="plus" onclick="openWaterShop()">+</button>
@@ -689,17 +677,10 @@ button {
 
     </div>
 
-    <!-- RIGHT MENU -->
-
     <div class="right-menu">
-
         <button class="right-button" onclick="openPopup('MAIL')">✉</button>
-
         <button class="right-button" onclick="openPopup('QUESTS')">❕</button>
-
     </div>
-
-    <!-- MOVEMENT -->
 
     <div id="movement">
         <button class="move" id="up">▲</button>
@@ -708,12 +689,10 @@ button {
         <button class="move" id="right">▶</button>
     </div>
 
-    <!-- GENERAL POPUP -->
-
     <div id="popup">
         <button id="closePopup" onclick="closePopup()">X</button>
         <h2 id="popupTitle">COMING SOON</h2>
-        <p>THIS FEATURE IS COMING SOON!</p>
+        <p id="popupText">THIS FEATURE IS COMING SOON!</p>
     </div>
 
 </div>
@@ -730,14 +709,12 @@ button {
 
         <div class="shop-cards">
 
-            <!-- CARD 1 -->
+            <!-- 15 WATER -->
 
-            <div class="water-card">
+            <button type="button" class="water-card">
                 <div class="card-inner">
-
                     <div class="card-art">
                         <div class="art-glow"></div>
-
                         <div class="art-character">
                             <div class="art-body"></div>
                             <div class="art-head">
@@ -753,20 +730,17 @@ button {
 
                     <div class="gem-price">
                         <span class="gem-icon">◆</span>
-                        <span class="gem-amount">15</span>
+                        <span class="gem-amount">COST 15 GEMS</span>
                     </div>
-
                 </div>
-            </div>
+            </button>
 
-            <!-- CARD 2 -->
+            <!-- 100 WATER -->
 
-            <div class="water-card">
+            <button type="button" class="water-card">
                 <div class="card-inner">
-
                     <div class="card-art">
                         <div class="art-glow"></div>
-
                         <div class="art-character">
                             <div class="art-body"></div>
                             <div class="art-head">
@@ -782,20 +756,17 @@ button {
 
                     <div class="gem-price">
                         <span class="gem-icon">◆</span>
-                        <span class="gem-amount">100</span>
+                        <span class="gem-amount">COST 100 GEMS</span>
                     </div>
-
                 </div>
-            </div>
+            </button>
 
-            <!-- CARD 3 -->
+            <!-- 500 WATER -->
 
-            <div class="water-card">
+            <button type="button" class="water-card">
                 <div class="card-inner">
-
                     <div class="card-art">
                         <div class="art-glow"></div>
-
                         <div class="art-character">
                             <div class="art-body"></div>
                             <div class="art-head">
@@ -811,20 +782,17 @@ button {
 
                     <div class="gem-price">
                         <span class="gem-icon">◆</span>
-                        <span class="gem-amount">500</span>
+                        <span class="gem-amount">COST 500 GEMS</span>
                     </div>
-
                 </div>
-            </div>
+            </button>
 
-            <!-- CARD 4 -->
+            <!-- 2000 WATER -->
 
-            <div class="water-card">
+            <button type="button" class="water-card">
                 <div class="card-inner">
-
                     <div class="card-art">
                         <div class="art-glow"></div>
-
                         <div class="art-character">
                             <div class="art-body"></div>
                             <div class="art-head">
@@ -840,11 +808,10 @@ button {
 
                     <div class="gem-price">
                         <span class="gem-icon">◆</span>
-                        <span class="gem-amount">2000</span>
+                        <span class="gem-amount">COST 2000 GEMS</span>
                     </div>
-
                 </div>
-            </div>
+            </button>
 
         </div>
     </div>
@@ -1069,14 +1036,11 @@ makeSign("SHOP",-10,5.8,-42.3,6,1.5);
 makeSign("COMING SOON",-10,3,-42.3,7,1.5);
 
 // ===================================
-// END OF CORRIDOR
 // ELEVATOR
 // ===================================
 
 block(30,13,1,0x806b75,0,6,-90);
-
 block(12,10,0.8,0xc9a66c,0,5,-89.2);
-
 block(10,8,0.5,0x29232d,0,4.5,-88.7);
 
 block(4.9,7.5,0.25,0x49404b,-2.45,4.5,-88.35);
@@ -1288,7 +1252,13 @@ renderer.domElement.addEventListener("lostpointercapture",stopLooking);
 // ===================================
 
 function openPopup(name) {
+
     document.getElementById("popupTitle").innerText=name;
+    document.getElementById("popupText").innerText =
+        name === "CANNOT PURCHASE GEMS"
+        ? "CANNOT PURCHASE GEMS"
+        : "THIS FEATURE IS COMING SOON!";
+
     document.getElementById("popup").style.display="block";
 }
 
@@ -1297,10 +1267,19 @@ function closePopup() {
 }
 
 // ===================================
-// WATER SHOP OPEN / CLOSE
+// GEMS BUTTON
+// ===================================
+
+function cantPurchaseGems() {
+    openPopup("CANNOT PURCHASE GEMS");
+}
+
+// ===================================
+// WATER SHOP
 // ===================================
 
 function openWaterShop() {
+    closePopup();
     document.getElementById("waterShop").style.display="flex";
 }
 
@@ -1394,3 +1373,4 @@ window.addEventListener("resize",()=>{
 
 </body>
 </html>
+
