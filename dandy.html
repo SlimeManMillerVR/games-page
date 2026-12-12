@@ -32,6 +32,7 @@ canvas {
     position: fixed;
     inset: 0;
     pointer-events: none;
+    z-index: 2;
 }
 
 button {
@@ -187,7 +188,7 @@ button {
 #down { grid-column: 2; grid-row: 2; }
 #right { grid-column: 3; grid-row: 2; }
 
-/* POPUP */
+/* GENERAL POPUP */
 
 #popup {
     display: none;
@@ -203,6 +204,7 @@ button {
     text-align: center;
     box-shadow: 0 0 0 3px #e9d6ae;
     pointer-events: auto;
+    z-index: 20;
 }
 
 #popup h2 {
@@ -228,7 +230,329 @@ button {
     border: 3px solid black;
 }
 
+/* =================================
+   PURCHASE WATER SHOP
+================================= */
+
+#waterShop {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    pointer-events: auto;
+    background: rgba(0,0,0,.55);
+    align-items: center;
+    justify-content: center;
+}
+
+.shop-window {
+    position: relative;
+    width: min(1200px,94vw);
+    height: min(490px,88vh);
+    background: repeating-linear-gradient(
+        125deg,
+        #292929 0px,
+        #292929 18px,
+        #333 18px,
+        #333 36px
+    );
+    border: 7px solid #080808;
+    border-radius: 12px;
+    box-shadow: 0 0 0 3px #555;
+    padding: 36px 24px 24px;
+}
+
+.shop-title {
+    position: absolute;
+    top: -32px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(500px,75%);
+    height: 55px;
+    background: #050505;
+    border-radius: 12px 12px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: clamp(21px,4vw,43px);
+    font-weight: 1000;
+    white-space: nowrap;
+    letter-spacing: 1px;
+}
+
+.shop-close {
+    position: absolute;
+    right: -13px;
+    top: -13px;
+    width: 78px;
+    height: 78px;
+    background: linear-gradient(#ff666d,#df343d);
+    border: 5px solid #080808;
+    border-radius: 14px;
+    color: #81252b;
+    font-size: 65px;
+    line-height: 55px;
+    font-weight: 1000;
+    z-index: 5;
+}
+
+.shop-cards {
+    width: 100%;
+    height: 100%;
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 22px;
+}
+
+.water-card {
+    position: relative;
+    min-width: 0;
+    height: 100%;
+    background: #080808;
+    border: 5px solid #050505;
+    border-radius: 10px;
+    padding: 15px 10px;
+    overflow: hidden;
+}
+
+.card-inner {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    border-radius: 8px;
+    background: linear-gradient(145deg,#555,#252525);
+    overflow: hidden;
+    border: 2px solid #222;
+}
+
+/* Decorative card artwork */
+
+.card-art {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.art-glow {
+    position: absolute;
+    width: 75%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: #71615f;
+    border: 10px solid #8d7a70;
+    box-shadow: inset 0 0 0 7px #4a464b;
+}
+
+.art-character {
+    position: absolute;
+    bottom: -10%;
+    width: 85%;
+    height: 58%;
+}
+
+.art-body {
+    position: absolute;
+    width: 45%;
+    height: 60%;
+    left: 28%;
+    bottom: 0;
+    border-radius: 45% 45% 15% 15%;
+    background: #665b76;
+    border: 5px solid #25202e;
+    transform: rotate(-8deg);
+}
+
+.art-head {
+    position: absolute;
+    width: 65%;
+    aspect-ratio: 1;
+    left: 17%;
+    top: -32%;
+    border-radius: 50%;
+    background: #8b7772;
+    border: 7px solid #4b4149;
+}
+
+.art-eye {
+    position: absolute;
+    width: 48%;
+    height: 30%;
+    left: 26%;
+    top: 34%;
+    border-radius: 50%;
+    background: white;
+    border: 4px solid #161616;
+}
+
+.art-eye::after {
+    content: "";
+    position: absolute;
+    width: 55%;
+    height: 80%;
+    left: 23%;
+    top: 0;
+    border-radius: 50%;
+    background: black;
+}
+
+.art-arm {
+    position: absolute;
+    width: 20%;
+    height: 65%;
+    background: #8b7772;
+    border: 5px solid #37313c;
+    border-radius: 30px;
+    bottom: 10%;
+}
+
+.art-arm.one {
+    left: 5%;
+    transform: rotate(25deg);
+}
+
+.art-arm.two {
+    right: 5%;
+    transform: rotate(-35deg);
+}
+
+.art-number {
+    position: absolute;
+    top: 2px;
+    right: 8px;
+    font-size: clamp(25px,4vw,52px);
+    font-weight: 1000;
+    color: white;
+    -webkit-text-stroke: 2px black;
+    text-shadow: 2px 3px black;
+    z-index: 3;
+}
+
+.water-drop {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-size: clamp(25px,3.5vw,47px);
+    z-index: 3;
+    filter: drop-shadow(2px 2px 2px black);
+}
+
+.gem-price {
+    position: absolute;
+    bottom: 7px;
+    left: 7px;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    z-index: 4;
+}
+
+.gem-icon {
+    color: #50ff75;
+    font-size: clamp(25px,3vw,39px);
+    font-weight: 1000;
+    text-shadow:
+        -2px -2px #087b27,
+        2px 2px #087b27,
+        2px -2px #087b27,
+        -2px 2px #087b27,
+        3px 4px black;
+}
+
+.gem-amount {
+    font-size: clamp(23px,3vw,39px);
+    color: white;
+    font-weight: 1000;
+    -webkit-text-stroke: 2px black;
+    text-shadow: 2px 3px black;
+}
+
+/* Card variations */
+
+.water-card:nth-child(2) .art-glow {
+    background: #5d6268;
+    border-color: #817c77;
+}
+
+.water-card:nth-child(2) .art-body {
+    background: #47405b;
+}
+
+.water-card:nth-child(3) .art-glow {
+    background: #8a7979;
+    border-color: #a28d84;
+}
+
+.water-card:nth-child(3) .art-body {
+    background: #302d54;
+}
+
+.water-card:nth-child(4) .art-glow {
+    background: #34394b;
+    border-color: #686b7e;
+}
+
+.water-card:nth-child(4) .art-body {
+    background: #11132f;
+    width: 90%;
+    left: 5%;
+    height: 50%;
+}
+
+/* MOBILE SHOP */
+
 @media(max-width:700px) {
+
+    .shop-window {
+        width: 96vw;
+        height: 75vh;
+        padding: 35px 10px 12px;
+    }
+
+    .shop-title {
+        top: -27px;
+        height: 45px;
+        font-size: clamp(18px,5vw,28px);
+    }
+
+    .shop-close {
+        width: 53px;
+        height: 53px;
+        font-size: 43px;
+        line-height: 37px;
+        right: -8px;
+        top: -12px;
+    }
+
+    .shop-cards {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        grid-template-rows: repeat(2,minmax(0,1fr));
+        gap: 9px;
+    }
+
+    .water-card {
+        padding: 7px;
+        border-width: 3px;
+    }
+
+    .art-number {
+        font-size: clamp(22px,7vw,34px);
+    }
+
+    .gem-amount {
+        font-size: clamp(19px,5vw,28px);
+    }
+
+    .gem-icon {
+        font-size: 25px;
+    }
+
+    .water-drop {
+        font-size: 26px;
+    }
+
     .left-menu {
         top: 15%;
         left: 8px;
@@ -304,6 +628,20 @@ button {
         font-size: 17px;
     }
 }
+
+@media(max-width:380px) {
+    .shop-window {
+        height: 70vh;
+    }
+
+    .shop-cards {
+        gap: 6px;
+    }
+
+    .water-card {
+        padding: 5px;
+    }
+}
 </style>
 </head>
 
@@ -338,19 +676,18 @@ button {
 
     <div class="resources">
 
-    <div class="resource">
-        <button class="plus" onclick="openPopup('SHOP')">+</button>
-        <span class="resource-icon">🎁</span>
-        <span>0</span>
-    </div>
+        <div class="resource">
+            <span class="resource-icon">🎁</span>
+            <span>0</span>
+        </div>
 
-    <div class="resource">
-        <button class="plus" onclick="openPopup('SHOP')">+</button>
-        <span class="resource-icon">💧</span>
-        <span>100</span>
-    </div>
+        <div class="resource">
+            <button class="plus" onclick="openWaterShop()">+</button>
+            <span class="resource-icon">💧</span>
+            <span>100</span>
+        </div>
 
-</div>
+    </div>
 
     <!-- RIGHT MENU -->
 
@@ -371,7 +708,7 @@ button {
         <button class="move" id="right">▶</button>
     </div>
 
-    <!-- POPUP -->
+    <!-- GENERAL POPUP -->
 
     <div id="popup">
         <button id="closePopup" onclick="closePopup()">X</button>
@@ -379,6 +716,138 @@ button {
         <p>THIS FEATURE IS COMING SOON!</p>
     </div>
 
+</div>
+
+<!-- PURCHASE WATER SHOP -->
+
+<div id="waterShop">
+
+    <div class="shop-window">
+
+        <div class="shop-title">PURCHASE WATER</div>
+
+        <button class="shop-close" onclick="closeWaterShop()">×</button>
+
+        <div class="shop-cards">
+
+            <!-- CARD 1 -->
+
+            <div class="water-card">
+                <div class="card-inner">
+
+                    <div class="card-art">
+                        <div class="art-glow"></div>
+
+                        <div class="art-character">
+                            <div class="art-body"></div>
+                            <div class="art-head">
+                                <div class="art-eye"></div>
+                            </div>
+                            <div class="art-arm one"></div>
+                            <div class="art-arm two"></div>
+                        </div>
+                    </div>
+
+                    <span class="water-drop">💧</span>
+                    <span class="art-number">15</span>
+
+                    <div class="gem-price">
+                        <span class="gem-icon">◆</span>
+                        <span class="gem-amount">15</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARD 2 -->
+
+            <div class="water-card">
+                <div class="card-inner">
+
+                    <div class="card-art">
+                        <div class="art-glow"></div>
+
+                        <div class="art-character">
+                            <div class="art-body"></div>
+                            <div class="art-head">
+                                <div class="art-eye"></div>
+                            </div>
+                            <div class="art-arm one"></div>
+                            <div class="art-arm two"></div>
+                        </div>
+                    </div>
+
+                    <span class="water-drop">💧</span>
+                    <span class="art-number">100</span>
+
+                    <div class="gem-price">
+                        <span class="gem-icon">◆</span>
+                        <span class="gem-amount">100</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARD 3 -->
+
+            <div class="water-card">
+                <div class="card-inner">
+
+                    <div class="card-art">
+                        <div class="art-glow"></div>
+
+                        <div class="art-character">
+                            <div class="art-body"></div>
+                            <div class="art-head">
+                                <div class="art-eye"></div>
+                            </div>
+                            <div class="art-arm one"></div>
+                            <div class="art-arm two"></div>
+                        </div>
+                    </div>
+
+                    <span class="water-drop">💧</span>
+                    <span class="art-number">500</span>
+
+                    <div class="gem-price">
+                        <span class="gem-icon">◆</span>
+                        <span class="gem-amount">500</span>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- CARD 4 -->
+
+            <div class="water-card">
+                <div class="card-inner">
+
+                    <div class="card-art">
+                        <div class="art-glow"></div>
+
+                        <div class="art-character">
+                            <div class="art-body"></div>
+                            <div class="art-head">
+                                <div class="art-eye"></div>
+                            </div>
+                            <div class="art-arm one"></div>
+                            <div class="art-arm two"></div>
+                        </div>
+                    </div>
+
+                    <span class="water-drop">💧</span>
+                    <span class="art-number">2000</span>
+
+                    <div class="gem-price">
+                        <span class="gem-icon">◆</span>
+                        <span class="gem-amount">2000</span>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -604,28 +1073,16 @@ makeSign("COMING SOON",-10,3,-42.3,7,1.5);
 // ELEVATOR
 // ===================================
 
-// Back wall
-
 block(30,13,1,0x806b75,0,6,-90);
-
-// Elevator frame
 
 block(12,10,0.8,0xc9a66c,0,5,-89.2);
 
-// Elevator dark door
-
 block(10,8,0.5,0x29232d,0,4.5,-88.7);
-
-// Elevator doors
 
 block(4.9,7.5,0.25,0x49404b,-2.45,4.5,-88.35);
 block(4.9,7.5,0.25,0x49404b,2.45,4.5,-88.35);
 
-// Elevator door center line
-
 block(0.12,7.5,0.3,0xd3b578,0,4.5,-88.15);
-
-// Elevator labels
 
 makeSign("ELEVATOR",0,10.5,-88.1,9,1.8);
 makeSign("COMING SOON",0,8.8,-88.05,8,1.3);
@@ -659,8 +1116,6 @@ const player=new THREE.Group();
 const grey=new THREE.MeshStandardMaterial({color:0x858585});
 const darkGrey=new THREE.MeshStandardMaterial({color:0x626262});
 
-// BODY
-
 const body=new THREE.Mesh(
     new THREE.BoxGeometry(0.9,1.3,0.55),
     grey
@@ -670,8 +1125,6 @@ body.position.y=1.25;
 body.castShadow=true;
 player.add(body);
 
-// HEAD
-
 const head=new THREE.Mesh(
     new THREE.SphereGeometry(0.43,24,20),
     grey
@@ -680,8 +1133,6 @@ const head=new THREE.Mesh(
 head.position.y=2.25;
 head.castShadow=true;
 player.add(head);
-
-// ARMS
 
 const arms=[];
 
@@ -698,8 +1149,6 @@ for(let side of [-1,1]) {
     player.add(arm);
     arms.push(arm);
 }
-
-// LEGS
 
 const legs=[];
 
@@ -792,12 +1241,8 @@ bindButton("left","left");
 bindButton("right","right");
 
 // ===================================
-// LOOK ANYWHERE EXCEPT GUI
+// CAMERA LOOK
 // ===================================
-
-// The UI is pointer-events:none except buttons.
-// Therefore pointer events on the empty screen
-// reach the renderer canvas.
 
 let looking=false;
 let lastX=0;
@@ -839,17 +1284,28 @@ renderer.domElement.addEventListener("pointercancel",stopLooking);
 renderer.domElement.addEventListener("lostpointercapture",stopLooking);
 
 // ===================================
-// GUI POPUPS
+// POPUPS
 // ===================================
 
 function openPopup(name) {
-
     document.getElementById("popupTitle").innerText=name;
     document.getElementById("popup").style.display="block";
 }
 
 function closePopup() {
     document.getElementById("popup").style.display="none";
+}
+
+// ===================================
+// WATER SHOP OPEN / CLOSE
+// ===================================
+
+function openWaterShop() {
+    document.getElementById("waterShop").style.display="flex";
+}
+
+function closeWaterShop() {
+    document.getElementById("waterShop").style.display="none";
 }
 
 // ===================================
