@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,7 +9,7 @@
 
 <style>
 *{box-sizing:border-box}
-body{margin:0;overflow:hidden;background:#071b30;font-family:Arial}
+body{margin:0;overflow:hidden;background:#102e48;font-family:Arial}
 canvas{display:block;touch-action:none}
 
 #ui{position:fixed;inset:0;pointer-events:none;z-index:10}
@@ -38,79 +39,41 @@ canvas{display:block;touch-action:none}
 #right{grid-column:3;grid-row:2}
 
 #bossUI{
- display:none;
- position:absolute;
- top:85px;
- left:50%;
- transform:translateX(-50%);
- width:min(440px,85vw);
- text-align:center;
+ display:none;position:absolute;top:85px;left:50%;
+ transform:translateX(-50%);width:min(440px,85vw);text-align:center
 }
 #bossName{
- color:white;
- font-size:18px;
- font-weight:900;
- letter-spacing:3px;
- text-shadow:0 2px 5px black;
- margin-bottom:8px
+ color:white;font-size:18px;font-weight:900;letter-spacing:3px;
+ text-shadow:0 2px 5px black;margin-bottom:8px
 }
 #bossOuter{
- width:100%;
- height:19px;
- background:#251b27;
- border:2px solid white;
- border-radius:4px;
- overflow:hidden;
+ width:100%;height:19px;background:#251b27;
+ border:2px solid white;border-radius:4px;overflow:hidden;
  box-shadow:0 2px 10px #000
 }
 #bossHealth{
- width:100%;
- height:100%;
+ width:100%;height:100%;
  background:linear-gradient(90deg,#a50020,#ff4056);
  transition:width .2s
 }
-#bossHP{
- color:white;
- font-size:11px;
- margin-top:5px;
- text-shadow:0 2px 4px black
-}
+#bossHP{color:white;font-size:11px;margin-top:5px;text-shadow:0 2px 4px black}
 #cooldown{
- position:absolute;
- bottom:30px;
- right:25px;
- color:white;
- background:#07182ddd;
- border:1px solid white;
- padding:12px 18px;
- border-radius:8px;
- font-weight:bold;
- font-size:13px;
- display:none
+ position:absolute;bottom:30px;right:25px;color:white;
+ background:#07182ddd;border:1px solid white;
+ padding:12px 18px;border-radius:8px;font-weight:bold;
+ font-size:13px;display:none
 }
 #message{
- display:none;
- position:absolute;
- top:45%;
- left:50%;
- transform:translate(-50%,-50%);
- color:white;
- font-weight:900;
- font-size:clamp(22px,5vw,48px);
- text-align:center;
- text-shadow:0 3px 12px black;
- width:90%
+ display:none;position:absolute;top:45%;left:50%;
+ transform:translate(-50%,-50%);color:white;font-weight:900;
+ font-size:clamp(22px,5vw,48px);text-align:center;
+ text-shadow:0 3px 12px black;width:90%
 }
 #screenFlash{
- position:absolute;
- inset:0;
- background:white;
- opacity:0;
- pointer-events:none
+ position:absolute;inset:0;background:white;opacity:0;pointer-events:none
 }
 #cameraHelp{
- position:absolute;right:15px;bottom:25px;
- color:white;font-size:11px;
+ position:absolute;right:15px;bottom:25px;color:white;font-size:11px;
  background:#07182dcc;padding:10px;border-radius:8px
 }
 @media(max-width:700px){
@@ -123,7 +86,6 @@ canvas{display:block;touch-action:none}
 </head>
 
 <body>
-
 <div id="ui">
  <div id="logo">WINTER LOBBY</div>
  <div id="name">COOLEST</div>
@@ -163,9 +125,9 @@ canvas{display:block;touch-action:none}
 <script type="module">
 import * as THREE from "three";
 
-/* =================================
+/* =====================================
    GAME SETUP
-================================= */
+===================================== */
 
 const scene=new THREE.Scene();
 scene.background=new THREE.Color(0x173b58);
@@ -200,9 +162,9 @@ const blueLight=new THREE.PointLight(0x28bfff,90,75);
 blueLight.position.set(0,20,0);
 scene.add(blueLight);
 
-/* =================================
+/* =====================================
    MATERIALS
-================================= */
+===================================== */
 
 function mat(color,roughness=.85,metalness=0){
  return new THREE.MeshStandardMaterial({color,roughness,metalness});
@@ -270,9 +232,9 @@ function cylinder(parent,x,y,z,r1,r2,h,material){
  return o;
 }
 
-/* =================================
+/* =====================================
    GROUND
-================================= */
+===================================== */
 
 box(scene,0,-.8,0,120,1.5,120,mat(0x314d64));
 
@@ -282,8 +244,6 @@ const floor=new THREE.Mesh(
 floor.rotation.x=-Math.PI/2;
 floor.position.y=.02;
 scene.add(floor);
-
-/* RED PATHS */
 
 function path(x,z,w,l,rotation=0){
  const g=new THREE.Group();
@@ -300,9 +260,9 @@ path(30,0,9,100);
 path(0,-39,70,8,Math.PI/2);
 path(0,39,70,8,Math.PI/2);
 
-/* =================================
+/* =====================================
    CENTRAL POND
-================================= */
+===================================== */
 
 cylinder(scene,0,.25,0,13,13,.5,M.blue);
 cylinder(scene,0,.56,0,12.5,12.5,.18,M.ice2);
@@ -339,9 +299,9 @@ for(let i=0;i<24;i++){
  b.rotation.y=Math.random()*2;
 }
 
-/* =================================
-   CENTRAL CHRISTMAS TREE
-================================= */
+/* =====================================
+   CHRISTMAS TREE
+===================================== */
 
 const mainTree=new THREE.Group();
 scene.add(mainTree);
@@ -361,21 +321,19 @@ for(let i=0;i<180;i++){
  const a=i*.49;
  const y=1.5+(i/180)*10;
  const r=5.3-(y-1.5)*.43;
-
  sphere(mainTree,Math.cos(a)*r,y,Math.sin(a)*r,
   .11,mat(treeColors[i%4],.25));
 }
 
 const star=new THREE.Mesh(
- new THREE.OctahedronGeometry(1.05),
- M.gold
+ new THREE.OctahedronGeometry(1.05),M.gold
 );
 star.position.set(0,12.5,0);
 mainTree.add(star);
 
-/* =================================
+/* =====================================
    SMALL TREES
-================================= */
+===================================== */
 
 function pine(x,z,size=1,dark=false){
  const g=new THREE.Group();
@@ -400,8 +358,6 @@ pine(11,19,1.4);
 pine(-23,5,1.5,true);
 pine(23,-5,1.5,true);
 
-/* LARGE TREES */
-
 function largePine(x,z,size){
  const g=new THREE.Group();
  g.position.set(x,0,z);
@@ -418,9 +374,9 @@ function largePine(x,z,size){
 largePine(22,16,1.3);
 largePine(-24,-17,1.2);
 
-/* =================================
-   SNOWMAN DECORATION
-================================= */
+/* =====================================
+   DECORATIONS
+===================================== */
 
 function snowman(x,z){
  const g=new THREE.Group();
@@ -442,10 +398,6 @@ function snowman(x,z){
 snowman(4,15);
 snowman(-12,5);
 
-/* =================================
-   CRATES
-================================= */
-
 function crate(x,z,s=1){
  const g=new THREE.Group();
  g.position.set(x,0,z);
@@ -464,10 +416,6 @@ crate(-15,15,1);
 crate(-13,15,.8);
 crate(-15,17,1.2);
 crate(21,14,1);
-
-/* =================================
-   BENCHES
-================================= */
 
 function bench(x,z,rot=0){
  const g=new THREE.Group();
@@ -489,9 +437,9 @@ bench(19,8,-.5);
 bench(-19,12,1);
 bench(19,-12,2);
 
-/* =================================
-   BRIDGE TO TREE
-================================= */
+/* =====================================
+   BRIDGE
+===================================== */
 
 const bridge=new THREE.Group();
 bridge.position.set(0,0,13);
@@ -508,9 +456,9 @@ for(const x of [-3.5,3.5]){
  }
 }
 
-/* =================================
+/* =====================================
    BUILDINGS
-================================= */
+===================================== */
 
 function building(x,z,w,d,h,color){
  const g=new THREE.Group();
@@ -533,41 +481,33 @@ building(-43,0,6,30,16,0x60374f);
 building(43,0,6,30,16,0x27657f);
 building(0,44,32,6,13,0x31798c);
 
-/* =================================
+/* =====================================
    CEILING DOME
-================================= */
+===================================== */
 
 const domeMat=new THREE.MeshStandardMaterial({
- color:0x214c78,
- roughness:.25,
- metalness:.35,
- transparent:true,
- opacity:.58,
- side:THREE.DoubleSide
+ color:0x214c78,roughness:.25,metalness:.35,
+ transparent:true,opacity:.58,side:THREE.DoubleSide
 });
 
 const dome=new THREE.Mesh(
  new THREE.SphereGeometry(49,40,20,0,Math.PI*2,0,Math.PI/2),
  domeMat
 );
-dome.position.y=0;
 dome.scale.y=.48;
 scene.add(dome);
 
-/* Dome support rings */
-
 const ring=new THREE.Mesh(
- new THREE.TorusGeometry(49,.5,8,100),
- M.blue
+ new THREE.TorusGeometry(49,.5,8,100),M.blue
 );
 ring.position.y=.15;
 ring.rotation.x=Math.PI/2;
 ring.scale.y=.48;
 scene.add(ring);
 
-/* =================================
-   WALL BOWS
-================================= */
+/* =====================================
+   CHRISTMAS BOWS
+===================================== */
 
 function bow(x,y,z,s=1,rotation=0){
  const g=new THREE.Group();
@@ -593,9 +533,9 @@ bow(42,10,0,2,-Math.PI/2);
 bow(0,13,-48,2);
 bow(20,14,-48,1.2);
 
-/* =================================
-   SIGN
-================================= */
+/* =====================================
+   GARDENVIEW SIGN
+===================================== */
 
 const sign=new THREE.Group();
 sign.position.set(13,5,12);
@@ -609,6 +549,7 @@ const signCanvas=document.createElement("canvas");
 signCanvas.width=1024;
 signCanvas.height=300;
 const ctx=signCanvas.getContext("2d");
+
 ctx.fillStyle="#d8f8ff";
 ctx.font="bold 105px Arial";
 ctx.textAlign="center";
@@ -627,9 +568,9 @@ const signFace=new THREE.Mesh(
 signFace.position.set(0,0,.28);
 sign.add(signFace);
 
-/* =================================
+/* =====================================
    PLAYER
-================================= */
+===================================== */
 
 const player=new THREE.Group();
 scene.add(player);
@@ -657,9 +598,9 @@ const rightLeg=box(playerBody,.2,.35,0,.25,.65,.3,darkClothes);
 
 player.position.set(0,0,25);
 
-/* =================================
-   SNOWMAN BOSS MODEL
-================================= */
+/* =====================================
+   SNOWMAN BOSS
+===================================== */
 
 let boss=null;
 let bossHealth=100;
@@ -678,64 +619,49 @@ function createBoss(){
  const bossOrange=mat(0xff8a30);
  const bossIce=mat(0x55ccee);
 
- /* Large body */
  sphere(boss,0,1.7,0,1.55,bossWhite);
  sphere(boss,0,3.75,0,1.15,bossWhite);
  sphere(boss,0,5.25,0,.85,bossWhite);
 
- /* Eyes */
  sphere(boss,-.3,5.35,.77,.15,bossDark);
  sphere(boss,.3,5.35,.77,.15,bossDark);
 
- /* Nose */
  const nose=cone(boss,0,5.05,1,.28,.9,bossOrange);
  nose.rotation.x=Math.PI/2;
 
- /* Mouth */
  for(let i=0;i<4;i++){
   sphere(boss,-.27+i*.18,4.75,.79,.07,bossDark);
  }
 
- /* Buttons */
  for(let i=0;i<3;i++){
   sphere(boss,0,2.4+i*.48,1.43,.13,bossDark);
  }
 
- /* Scarf */
  cylinder(boss,0,4.45,0,1.02,1.02,.35,bossRed);
-
- /* Scarf end */
  box(boss,.65,3.9,.2,.3,1.2,.2,bossRed);
 
- /* Arms */
  const arm1=box(boss,-1.7,3.5,0,2,.22,.25,M.wood);
  const arm2=box(boss,1.7,3.5,0,2,.22,.25,M.wood);
 
  arm1.rotation.z=-.4;
  arm2.rotation.z=.4;
 
- /* Hat */
  cylinder(boss,0,6.1,0,.85,.85,.2,bossDark);
  cylinder(boss,0,6.65,0,.55,.65,.95,bossDark);
-
- /* Hat decoration */
  sphere(boss,.45,6.4,.1,.18,bossRed);
 
- /* Icy shoulder decoration */
  sphere(boss,-.8,4.15,.45,.28,bossIce);
  sphere(boss,.8,4.15,.45,.28,bossIce);
 
  boss.position.set(0,0,-13);
- boss.scale.setScalar(1);
  bossAlive=true;
 }
 
-/* =================================
-   BLIZZARD EFFECT
-================================= */
+/* =====================================
+   BLIZZARD
+===================================== */
 
 let blizzard=false;
-let blizzardTime=0;
 const stormParticles=[];
 const stormGroup=new THREE.Group();
 scene.add(stormGroup);
@@ -744,9 +670,7 @@ for(let i=0;i<450;i++){
  const p=new THREE.Mesh(
   new THREE.SphereGeometry(.055+Math.random()*.07,5,5),
   new THREE.MeshBasicMaterial({
-   color:0xffffff,
-   transparent:true,
-   opacity:.8
+   color:0xffffff,transparent:true,opacity:.8
   })
  );
 
@@ -762,9 +686,9 @@ for(let i=0;i<450;i++){
 
 stormGroup.visible=false;
 
-/* =================================
-   DOME BREAK EFFECT
-================================= */
+/* =====================================
+   BREAK CEILING
+===================================== */
 
 let brokenPieces=[];
 let domeBroken=false;
@@ -773,7 +697,6 @@ function breakDome(){
 
  if(domeBroken)return;
  domeBroken=true;
-
  dome.visible=false;
 
  for(let i=0;i<18;i++){
@@ -797,7 +720,6 @@ function breakDome(){
 
   piece.rotation.set(Math.random(),Math.random(),Math.random());
   piece.castShadow=true;
-
   scene.add(piece);
 
   brokenPieces.push({
@@ -810,14 +732,13 @@ function breakDome(){
   });
  }
 
- /* Opening effect */
  const hole=new THREE.Mesh(
   new THREE.RingGeometry(8,13,48),
   new THREE.MeshBasicMaterial({
-   color:0x75dfff,
-   side:THREE.DoubleSide
+   color:0x75dfff,side:THREE.DoubleSide
   })
  );
+
  hole.rotation.x=-Math.PI/2;
  hole.position.y=18;
  scene.add(hole);
@@ -825,15 +746,14 @@ function breakDome(){
  setTimeout(()=>hole.visible=false,2500);
 }
 
-/* =================================
-   EVENT SYSTEM
-================================= */
+/* =====================================
+   EVENT / CUTSCENE
+===================================== */
 
 let eventStarted=false;
 let eventFinished=false;
 let eventTime=0;
 let eventStep=0;
-let originalPlayerPosition=new THREE.Vector3();
 
 const message=document.getElementById("message");
 
@@ -858,11 +778,6 @@ function startEvent(){
  eventStep=1;
  eventTime=0;
 
- originalPlayerPosition.copy(player.position);
-
- showMessage("SOMETHING IS HAPPENING...",2500);
-
- /* Stop player movement */
  keys.w=keys.a=keys.s=keys.d=false;
 }
 
@@ -872,21 +787,20 @@ function updateEvent(delta){
 
  eventTime+=delta;
 
- /* STEP 1: Player walks onto bridge */
+ /* PLAYER WALKS ONTO BRIDGE */
 
  if(eventStep===1){
 
-  const targetZ=12;
-
   player.position.z=THREE.MathUtils.damp(
-   player.position.z,targetZ,2,delta
+   player.position.z,12,2,delta
   );
 
   player.rotation.y=Math.PI;
 
-  if(Math.abs(player.position.z-targetZ)<.3){
+  if(Math.abs(player.position.z-12)<.3){
    eventStep=2;
    eventTime=0;
+
    showMessage("THE WIND IS GETTING STRONGER...",3000);
 
    blizzard=true;
@@ -894,9 +808,11 @@ function updateEvent(delta){
   }
  }
 
- /* STEP 2: Blizzard */
+ /* LOOK UP */
 
  if(eventStep===2){
+
+  playerBody.rotation.x=-.3;
 
   if(eventTime>2){
    eventStep=3;
@@ -905,19 +821,20 @@ function updateEvent(delta){
   }
  }
 
- /* STEP 3: Ceiling breaks */
+ /* CEILING BREAKS */
 
  if(eventStep===3){
 
-  if(eventTime>.8){
+  if(eventTime>1.5){
    breakDome();
    eventStep=4;
    eventTime=0;
+
    showMessage("THE CEILING HAS BROKEN!",2500);
   }
  }
 
- /* STEP 4: Boss appears */
+ /* BOSS APPEARS */
 
  if(eventStep===4){
 
@@ -925,19 +842,25 @@ function updateEvent(delta){
    createBoss();
    eventStep=5;
    eventTime=0;
-   showMessage("SNOWMAN BOSS HAS ARRIVED!",3000);
+
+   showMessage("SNOWMAN BOSS HAS ARRIVED!",2500);
   }
  }
 
- /* STEP 5: Finish cutscene */
+ /* FIVE SECOND CAMERA ORBIT */
 
  if(eventStep===5){
 
-  if(eventTime>3){
+  if(eventTime>=5){
+
    eventStep=6;
+   eventTime=0;
+
+   playerBody.rotation.x=0;
+   pitch=.18;
+
    eventFinished=true;
    bossActive=true;
-   blizzard=false;
 
    document.getElementById("bossUI").style.display="block";
    document.getElementById("cooldown").style.display="block";
@@ -947,9 +870,9 @@ function updateEvent(delta){
  }
 }
 
-/* =================================
+/* =====================================
    LASER SYSTEM
-================================= */
+===================================== */
 
 let lastLaserTime=-100;
 const laserCooldown=5;
@@ -970,8 +893,6 @@ function fireLaser(){
 
  lastLaserTime=now;
 
- /* Laser starts from player and points at boss */
-
  const start=new THREE.Vector3(
   player.position.x,
   player.position.y+2,
@@ -985,17 +906,14 @@ function fireLaser(){
  );
 
  const direction=new THREE.Vector3()
-  .subVectors(target,start)
-  .normalize();
+  .subVectors(target,start).normalize();
 
  const distance=start.distanceTo(target);
 
  const beam=new THREE.Mesh(
   new THREE.CylinderGeometry(.13,.13,distance,12),
   new THREE.MeshBasicMaterial({
-   color:0xffffff,
-   transparent:true,
-   opacity:1
+   color:0xffffff,transparent:true,opacity:1
   })
  );
 
@@ -1007,23 +925,19 @@ function fireLaser(){
  laserGroup.add(beam);
  laserObjects.push({mesh:beam,time:.22});
 
- /* Bright laser glow */
-
  const glow=new THREE.Mesh(
   new THREE.CylinderGeometry(.3,.3,distance,8),
   new THREE.MeshBasicMaterial({
-   color:0xa8efff,
-   transparent:true,
-   opacity:.3
+   color:0xa8efff,transparent:true,opacity:.3
   })
  );
 
  glow.position.copy(beam.position);
  glow.quaternion.copy(beam.quaternion);
+
  laserGroup.add(glow);
  laserObjects.push({mesh:glow,time:.18});
 
- /* Damage */
  bossHealth=Math.max(0,bossHealth-laserDamage);
  updateBossBar();
 
@@ -1032,34 +946,47 @@ function fireLaser(){
  }
 }
 
-/* Click and tap */
+/* =====================================
+   CLICK / TOUCH LASER
+===================================== */
+
+let pointerStart=null;
 
 renderer.domElement.addEventListener("pointerdown",e=>{
  if(e.pointerType==="mouse" && e.button!==0)return;
 
- if(bossActive){
-  fireLaser();
- }
+ pointerStart={x:e.clientX,y:e.clientY};
 });
 
-/* =================================
-   BOSS HEALTH UI
-================================= */
+renderer.domElement.addEventListener("pointerup",e=>{
+ if(!pointerStart)return;
+
+ const dx=e.clientX-pointerStart.x;
+ const dy=e.clientY-pointerStart.y;
+
+ if(Math.hypot(dx,dy)<12 && bossActive){
+  fireLaser();
+ }
+
+ pointerStart=null;
+});
+
+/* =====================================
+   BOSS BAR
+===================================== */
 
 function updateBossBar(){
 
- const percentage=bossHealth;
-
  document.getElementById("bossHealth").style.width=
-  percentage+"%";
+  bossHealth+"%";
 
  document.getElementById("bossHP").textContent=
   bossHealth+" / 100 HP";
 }
 
-/* =================================
-   BOSS DEFEAT
-================================= */
+/* =====================================
+   BOSS DEFEATED
+===================================== */
 
 function defeatBoss(){
 
@@ -1071,32 +998,38 @@ function defeatBoss(){
 
  showMessage("SNOWMAN BOSS DEFEATED!",5000);
 
- document.getElementById("bossHealth").style.width="0%";
+ /* Completely hide boss UI */
 
- /* Boss disappears in snow */
- let opacity=1;
+ document.getElementById("bossUI").style.display="none";
+ document.getElementById("cooldown").style.display="none";
 
- const fade=setInterval(()=>{
-  if(!boss)return;
+ /* Stop blizzard */
 
-  opacity-=.04;
-  boss.traverse(o=>{
-   if(o.material && o.material.transparent!==undefined){
-    o.material.transparent=true;
-    o.material.opacity=Math.max(0,opacity);
-   }
-  });
+ blizzard=false;
+ stormGroup.visible=false;
 
-  if(opacity<=0){
-   clearInterval(fade);
-   boss.visible=false;
-  }
- },50);
+ /* Remove boss */
+
+ if(boss){
+  boss.visible=false;
+ }
+
+ /* Restore player pose */
+
+ playerBody.rotation.x=0;
+
+ leftLeg.rotation.x=0;
+ rightLeg.rotation.x=0;
+ leftArm.rotation.x=0;
+ rightArm.rotation.x=0;
+
+ /* Player can move again */
+ keys.w=keys.a=keys.s=keys.d=false;
 }
 
-/* =================================
+/* =====================================
    BOSS CHASE
-================================= */
+===================================== */
 
 function updateBoss(delta){
 
@@ -1107,30 +1040,26 @@ function updateBoss(delta){
 
  const distance=Math.sqrt(dx*dx+dz*dz);
 
- /* Turn toward player */
  boss.rotation.y=Math.atan2(dx,dz);
 
- /* Chase */
  if(distance>2.2){
+
   const speed=2.8;
 
   boss.position.x+=(dx/distance)*speed*delta;
   boss.position.z+=(dz/distance)*speed*delta;
  }
 
- /* Walking movement */
- const bounce=Math.sin(clock.elapsedTime*7)*.09;
- boss.position.y=Math.abs(bounce);
+ boss.position.y=Math.abs(Math.sin(clock.elapsedTime*7))*.09;
 
- /* Reaching player */
  if(distance<2.1){
   playerCaught();
  }
 }
 
-/* =================================
+/* =====================================
    PLAYER CAUGHT
-================================= */
+===================================== */
 
 let caught=false;
 
@@ -1152,9 +1081,9 @@ function playerCaught(){
  },1800);
 }
 
-/* =================================
-   MOVEMENT
-================================= */
+/* =====================================
+   PLAYER MOVEMENT
+===================================== */
 
 const keys={};
 const mobile={};
@@ -1185,9 +1114,9 @@ mobileButton("down","s");
 mobileButton("left","a");
 mobileButton("right","d");
 
-/* =================================
-   CAMERA
-================================= */
+/* =====================================
+   CAMERA CONTROLS
+===================================== */
 
 let yaw=0;
 let pitch=.18;
@@ -1197,6 +1126,7 @@ let lastX=0,lastY=0;
 
 renderer.domElement.addEventListener("pointerdown",e=>{
  if(e.pointerType==="mouse" && e.button!==0)return;
+
  dragging=true;
  lastX=e.clientX;
  lastY=e.clientY;
@@ -1205,7 +1135,12 @@ renderer.domElement.addEventListener("pointerdown",e=>{
 window.addEventListener("pointermove",e=>{
  if(!dragging)return;
 
+ /* Don't rotate camera during cinematic */
+
+ if(eventStarted && !eventFinished && eventStep===5)return;
+
  yaw-=(e.clientX-lastX)*.006;
+
  pitch=Math.max(-.15,Math.min(.85,
   pitch+(e.clientY-lastY)*.004
  ));
@@ -1220,9 +1155,9 @@ renderer.domElement.addEventListener("wheel",e=>{
  zoom=Math.max(4,Math.min(17,zoom+e.deltaY*.008));
 },{passive:true});
 
-/* =================================
+/* =====================================
    COLLISIONS
-================================= */
+===================================== */
 
 const obstacles=[
  {x:0,z:0,r:3.5},
@@ -1242,14 +1177,15 @@ function blocked(x,z){
  for(const o of obstacles){
   const dx=x-o.x;
   const dz=z-o.z;
+
   if(dx*dx+dz*dz<o.r*o.r)return true;
  }
  return false;
 }
 
-/* =================================
-   SNOW
-================================= */
+/* =====================================
+   NORMAL SNOW
+===================================== */
 
 const snowCount=1200;
 const snowPositions=new Float32Array(snowCount*3);
@@ -1263,6 +1199,7 @@ for(let i=0;i<snowCount;i++){
 }
 
 const snowGeo=new THREE.BufferGeometry();
+
 snowGeo.setAttribute(
  "position",new THREE.BufferAttribute(snowPositions,3)
 );
@@ -1270,17 +1207,15 @@ snowGeo.setAttribute(
 const snowPoints=new THREE.Points(
  snowGeo,
  new THREE.PointsMaterial({
-  color:0xffffff,
-  size:.15,
-  transparent:true,
-  opacity:.85
+  color:0xffffff,size:.15,transparent:true,opacity:.85
  })
 );
+
 scene.add(snowPoints);
 
-/* =================================
-   ANIMATION
-================================= */
+/* =====================================
+   MAIN ANIMATION
+===================================== */
 
 const clock=new THREE.Clock();
 let walkTime=0;
@@ -1295,8 +1230,9 @@ function animate(){
  const delta=Math.min(clock.getDelta(),.04);
  const time=clock.elapsedTime;
 
- /* Player movement before event */
- if(!eventStarted || (eventFinished && bossAlive)){
+ /* PLAYER MOVEMENT */
+
+ if(!eventStarted || eventFinished){
 
   let forward=0;
   let side=0;
@@ -1319,6 +1255,7 @@ function animate(){
    let dz=fz*forward+rz*side;
 
    const length=Math.hypot(dx,dz);
+
    dx/=length;
    dz/=length;
 
@@ -1327,8 +1264,13 @@ function animate(){
    const nx=player.position.x+dx*speed*delta;
    const nz=player.position.z+dz*speed*delta;
 
-   if(!blocked(nx,player.position.z))player.position.x=nx;
-   if(!blocked(player.position.x,nz))player.position.z=nz;
+   if(!blocked(nx,player.position.z)){
+    player.position.x=nx;
+   }
+
+   if(!blocked(player.position.x,nz)){
+    player.position.z=nz;
+   }
 
    player.rotation.y=Math.atan2(dx,dz);
 
@@ -1338,13 +1280,34 @@ function animate(){
    rightLeg.rotation.x=-Math.sin(walkTime)*.45;
    leftArm.rotation.x=-Math.sin(walkTime)*.35;
    rightArm.rotation.x=Math.sin(walkTime)*.35;
+
+  }else{
+
+   leftLeg.rotation.x=THREE.MathUtils.damp(
+    leftLeg.rotation.x,0,8,delta
+   );
+
+   rightLeg.rotation.x=THREE.MathUtils.damp(
+    rightLeg.rotation.x,0,8,delta
+   );
+
+   leftArm.rotation.x=THREE.MathUtils.damp(
+    leftArm.rotation.x,0,8,delta
+   );
+
+   rightArm.rotation.x=THREE.MathUtils.damp(
+    rightArm.rotation.x,0,8,delta
+   );
   }
  }
 
- /* Trigger tree event */
+ /* CHRISTMAS TREE EVENT */
+
  if(!eventStarted && !bossDefeated){
+
   const dx=player.position.x;
   const dz=player.position.z;
+
   const distance=Math.sqrt(dx*dx+dz*dz);
 
   if(distance<8){
@@ -1352,57 +1315,130 @@ function animate(){
   }
  }
 
- /* Cutscene */
+ /* CUTSCENE */
+
  updateEvent(delta);
 
- /* Boss chase */
+ /* BOSS */
+
  updateBoss(delta);
 
- /* Camera */
- cameraTarget.set(
-  player.position.x,
-  player.position.y+2,
-  player.position.z
- );
+ /* =================================
+    CAMERA SYSTEM
+ ================================= */
 
- const horizontal=Math.cos(pitch)*zoom;
- const vertical=Math.sin(pitch)*zoom;
+ if(eventStarted && !eventFinished && eventStep===5 && boss){
 
- const desired=new THREE.Vector3(
-  player.position.x+Math.sin(yaw)*horizontal,
-  player.position.y+3+vertical,
-  player.position.z+Math.cos(yaw)*horizontal
- );
+  /* CAMERA ORBITS BOSS FOR FIVE SECONDS */
 
- camera.position.lerp(desired,1-Math.pow(.001,delta));
- camera.lookAt(cameraTarget);
+  const angle=eventTime*1.25;
+  const radius=12;
+  const height=7;
 
- /* Snow */
+  const orbitPosition=new THREE.Vector3(
+   boss.position.x+Math.sin(angle)*radius,
+   boss.position.y+height,
+   boss.position.z+Math.cos(angle)*radius
+  );
+
+  camera.position.copy(orbitPosition);
+
+  const bossLook=new THREE.Vector3(
+   boss.position.x,
+   boss.position.y+3,
+   boss.position.z
+  );
+
+  camera.lookAt(bossLook);
+
+ }else if(eventStarted && !eventFinished && eventStep<5){
+
+  /* CAMERA LOOKS UP DURING CUTSCENE */
+
+  const lookTarget=new THREE.Vector3(
+   player.position.x,
+   player.position.y+12,
+   player.position.z-3
+  );
+
+  const desired=new THREE.Vector3(
+   player.position.x,
+   player.position.y+4,
+   player.position.z+7
+  );
+
+  camera.position.lerp(
+   desired,1-Math.pow(.001,delta)
+  );
+
+  camera.lookAt(lookTarget);
+
+ }else{
+
+  /* NORMAL CAMERA */
+
+  cameraTarget.set(
+   player.position.x,
+   player.position.y+2,
+   player.position.z
+  );
+
+  const horizontal=Math.cos(pitch)*zoom;
+  const vertical=Math.sin(pitch)*zoom;
+
+  const desired=new THREE.Vector3(
+   player.position.x+Math.sin(yaw)*horizontal,
+   player.position.y+3+vertical,
+   player.position.z+Math.cos(yaw)*horizontal
+  );
+
+  camera.position.lerp(
+   desired,1-Math.pow(.001,delta)
+  );
+
+  camera.lookAt(cameraTarget);
+ }
+
+ /* =================================
+    SNOW PARTICLES
+ ================================= */
+
  const positions=snowGeo.attributes.position.array;
 
  for(let i=0;i<snowCount;i++){
+
   positions[i*3+1]-=snowSpeeds[i];
 
   if(positions[i*3+1]<0){
+
    positions[i*3+1]=35;
-   positions[i*3]=player.position.x+(Math.random()-.5)*80;
-   positions[i*3+2]=player.position.z+(Math.random()-.5)*80;
+
+   positions[i*3]=player.position.x+
+    (Math.random()-.5)*80;
+
+   positions[i*3+2]=player.position.z+
+    (Math.random()-.5)*80;
   }
  }
 
  snowGeo.attributes.position.needsUpdate=true;
 
- /* Blizzard */
+ /* =================================
+    BLIZZARD
+ ================================= */
+
  if(blizzard){
 
   stormGroup.visible=true;
 
   for(const p of stormParticles){
+
    p.position.x-=delta*(2+Math.random()*3);
    p.position.z-=delta*(1+Math.random()*2);
    p.position.y-=delta*(1+Math.random()*2);
 
    if(p.position.y<0){
+
     p.position.y=25+Math.random()*10;
     p.position.x=(Math.random()-.5)*60;
     p.position.z=(Math.random()-.5)*60;
@@ -1410,30 +1446,49 @@ function animate(){
   }
  }
 
- /* Broken ceiling pieces */
+ /* =================================
+    BROKEN CEILING PIECES
+ ================================= */
+
  for(const p of brokenPieces){
+
   p.velocity.y-=9.8*delta;
+
   p.mesh.position.addScaledVector(p.velocity,delta);
+
   p.mesh.rotation.x+=delta*2;
   p.mesh.rotation.z+=delta;
  }
 
- /* Laser fade */
+ /* =================================
+    LASER FADE
+ ================================= */
+
  for(let i=laserObjects.length-1;i>=0;i--){
+
   const l=laserObjects[i];
   l.time-=delta;
 
   if(l.time<=0){
+
    laserGroup.remove(l.mesh);
+
    l.mesh.geometry.dispose();
    l.mesh.material.dispose();
+
    laserObjects.splice(i,1);
   }
  }
 
- /* Cooldown UI */
+ /* =================================
+    LASER COOLDOWN
+ ================================= */
+
  if(bossActive){
-  const remaining=Math.max(0,laserCooldown-(time-lastLaserTime));
+
+  const remaining=Math.max(
+   0,laserCooldown-(time-lastLaserTime)
+  );
 
   document.getElementById("cooldown").textContent=
    remaining<=0
@@ -1448,13 +1503,15 @@ function animate(){
 
 animate();
 
-/* =================================
+/* =====================================
    RESIZE
-================================= */
+===================================== */
 
 window.addEventListener("resize",()=>{
+
  camera.aspect=innerWidth/innerHeight;
  camera.updateProjectionMatrix();
+
  renderer.setSize(innerWidth,innerHeight);
 });
 
